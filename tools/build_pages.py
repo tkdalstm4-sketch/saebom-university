@@ -34,6 +34,12 @@ sublib.PHONES.setdefault("5-2", sublib.tel(1125))
 pdir = os.path.join(out, "post"); os.makedirs(pdir, exist_ok=True)
 for f in os.listdir(pdir):
     if f.endswith(".html"): os.remove(os.path.join(pdir, f))
+DEPT_TEL = {}
+for f_ in os.listdir(os.path.join(ROOT, "tools", "content")):
+    if f_.endswith(".py"):
+        for d_, n_ in re.findall(r'dept="([^"]+)", phone=tel\((\d+)\)', open(os.path.join(ROOT, "tools", "content", f_), encoding="utf-8").read()):
+            DEPT_TEL.setdefault(d_, sublib.tel(int(n_)))
+DEPT_TEL.update({"입학처": sublib.tel(1600), "연구지원팀": sublib.tel(1901), "산학협력팀": sublib.tel(1901), "새봄 기자단": sublib.tel(1125)})
 n_post = 0; missing = []
 for key, rows in sublib.POSTS.items():
     head = sublib.HEADS.get(key) or ("번호", "분류", "제목", "작성부서", "등록일")
@@ -42,7 +48,7 @@ for key, rows in sublib.POSTS.items():
         if not body: missing.append(f"{key}#{i}"); continue
         prev_ = f'<a href="{sublib.post_href(key, i - 1)}"><span>이전글</span>{rows[i - 2][1]}</a>' if i > 1 else '<span class="none"><span>이전글</span>이전 글이 없어요</span>'
         next_ = f'<a href="{sublib.post_href(key, i + 1)}"><span>다음글</span>{rows[i][1]}</a>' if i < len(rows) else '<span class="none"><span>다음글</span>다음 글이 없어요</span>'
-        tel = sublib.PHONES.get(key)
+        tel = DEPT_TEL.get(dept)
         html = (f'<article class="post" data-post-title="{esc(title)}">'
                 f'<div class="post-hd"><span class="badge">{cat}</span><h4>{title}</h4>'
                 f'<dl class="post-meta"><div><dt>{head[3]}</dt><dd>{dept}</dd></div><div><dt>{head[4]}</dt><dd>{date}</dd></div>'
