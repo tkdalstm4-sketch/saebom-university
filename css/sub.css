@@ -8,7 +8,7 @@
 .loc{border-bottom:1px solid var(--line);font-size:14px;color:var(--sub)}
 .loc .inner{display:flex;align-items:center;height:56px;gap:6px}
 .loc .share{margin-left:auto;border:1px solid var(--line);border-radius:16px;padding:4px 14px;font-size:13px}
-.sub-body{display:grid;grid-template-columns:240px 1fr;gap:70px;padding-top:60px;padding-bottom:140px}
+.sub-body{display:grid;grid-template-columns:240px minmax(0,1fr);gap:70px;padding-top:60px;padding-bottom:140px}
 .lnb h3{font-size:24px;color:var(--brand);padding-bottom:18px;border-bottom:2px solid var(--brand);margin-bottom:6px}
 .lnb li a{display:block;padding:13px 4px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;color:var(--sub)}
 .lnb li a[aria-current]{color:var(--brand);font-weight:800}
@@ -218,3 +218,4 @@
   .lead{font-size:17px}
   .h-sub{font-size:20px}
 }
+.sub-content{min-width:0}
