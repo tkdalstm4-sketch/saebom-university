@@ -138,6 +138,7 @@ for f in sorted(os.listdir(PDIR)) if os.path.isdir(PDIR) else []:
                 a.get("data-avoid", "") or "읽히는 글자, 얼굴 정면 클로즈업", PRE + ", " + a.get("data-en", ""), a.get("data-note", ""))
         empty[c] = url
         PAGE_NAME[c] = f"{top} › {mid[0]}" + (f" › {title}" if len(n) > 2 else "")
+empty = {c: f for c, f in empty.items() if not os.path.exists(os.path.join(ROOT, "images", c + ".webp"))}
 missing = [c for c in empty if c not in D]
 assert not missing, f"요청 데이터가 없는 자리: {missing}"
 codes = [c for c in D if c in empty]

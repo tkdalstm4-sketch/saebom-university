@@ -3,7 +3,7 @@
 import os, sys, json, re, importlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-import sublib
+import sublib, fillslots
 for f in sorted(os.listdir(os.path.join(ROOT, "tools", "content"))):
     if f.startswith("s") and f.endswith(".py"):
         importlib.import_module("content." + f[:-3])
@@ -19,7 +19,7 @@ for f in os.listdir(out):
 done = 0
 for k in keys:
     if k in sublib.PAGES:
-        open(os.path.join(out, k + ".html"), "w", encoding="utf-8").write(sublib.PAGES[k] + "\n"); done += 1
+        open(os.path.join(out, k + ".html"), "w", encoding="utf-8").write(fillslots.fill(sublib.PAGES[k]) + "\n"); done += 1
 extra = [k for k in sublib.PAGES if k not in keys]
 assert not extra, f"메뉴에 없는 열쇠: {extra}"
 todo = [k for k in keys if k not in sublib.PAGES]

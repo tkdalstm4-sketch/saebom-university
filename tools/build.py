@@ -113,7 +113,8 @@ FOOTER = f"""<div class="quick" data-quick>
 
 def page(name, title, css, body, js=(), cls=""):
     out = head(title, css, cls) + HEADER + body + FOOTER + "".join(f'<script src="js/{j}.js"></script>\n' for j in js) + "</body>\n</html>\n"
-    open(os.path.join(ROOT, name), "w", encoding="utf-8").write(out)
+    import fillslots
+    open(os.path.join(ROOT, name), "w", encoding="utf-8").write(fillslots.fill(out))
     print("✓", name)
 
 def ph(code, label, cls=""):
