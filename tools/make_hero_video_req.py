@@ -117,8 +117,8 @@ V.append(dict(code="HV-04", slide="04", name="돌봄·교육·의료를 잇는 7
     "slow drone rise and pull-back revealing the whole campus, the glowing paths light up one by one, no cuts, 5 seconds"),
   ]))
 
-V.append(dict(code="HV-05", slide="05", name="정기기부 캠페인 '새봄 메이커'", layout="BIG", total=15,
-  site_text="큰 타이포 1(1~6.5초, 왼쪽 아래 두 줄): '새봄을 향한 / 마음을 가진' (새봄만 민트). 큰 타이포 2(7~13초, 가운데): '기부자의 이름' + 아주 크게 '새봄 메이커'(민트). 내내 오른쪽 아래: 새봄대학교 정기기부 캠페인 / 작은 정기기부가 만드는 새봄의 큰 변화, 새봄 메이커가 되어 주세요!",
+V.append(dict(code="HV-05", slide="05", name="정기기부 캠페인 'SB 서포터즈'", layout="BIG", total=15,
+  site_text="큰 타이포 1(1~6.5초, 왼쪽 아래 두 줄): '새봄을 향한 / 마음을 가진' (새봄만 민트). 큰 타이포 2(7~13초, 가운데): '기부자의 이름' + 아주 크게 'SB 서포터즈'(민트). 내내 오른쪽 아래: 새봄대학교 정기기부 캠페인 / 작은 정기기부가 만드는 새봄의 큰 변화, SB 서포터즈가 되어 주세요!",
   why="연세대 메인 4번 슬라이드(응원석 영상 위에 '연세를 향한 마음을 가진' → '기부자의 이름 Y-MAKER'가 화면을 채우는 큰 글자로 바뀜, 오른쪽 아래 제목·설명도 함께)와 같은 구조예요. 연세대는 글자를 영상에 구웠지만 새봄은 사이트 글자로 얹어요.",
   shots=[
    ("S01", 0, 7, "큰 타이포 1: 새봄을 향한 / 마음을 가진", "와이드 · 관중석 앞에서", "느린 옆 이동 + 살짝 손떨림 느낌",
@@ -127,7 +127,7 @@ V.append(dict(code="HV-05", slide="05", name="정기기부 캠페인 '새봄 메
     "왼쪽 아래 45%는 글자가 덮어요. 그곳은 관중석이 흐려도 괜찮지만 밝은 하늘은 피하세요",
     "wide shot of a packed outdoor stadium stand during a spring university festival, dozens of Korean students in dark-green and cream cheering jerseys and varsity jackets waving and cheering, long fabric banners with only an abstract robin-mint pattern and no letters, bright clear daylight, lively but natural colors, no sky in the lower-left area",
     "slow lateral move with a subtle handheld feel, students jump and wave, banners ripple, no cuts, 7 seconds"),
-   ("S02", 7, 15, "큰 타이포 2: 기부자의 이름 / 새봄 메이커", "로우앵글 미디엄", "아주 느린 푸시인",
+   ("S02", 7, 15, "큰 타이포 2: 기부자의 이름 / SB 서포터즈", "로우앵글 미디엄", "아주 느린 푸시인",
     "난간에 기댄 학생 4명이 하늘을 올려다보며 크게 웃음, 한 명은 민트 종이부채",
     "관중석 앞 흰 난간, 뒤로 맑은 하늘과 현수막", "밝은 낮, 역광 살짝",
     "가운데 큰 글자(세로 35~70%)가 얼굴을 가리지 않게 얼굴은 위쪽 1/3에",
@@ -212,7 +212,7 @@ ANALYSIS = """# 연세대학교 메인 히어로 분석 (2026-12-20, PC 1440×90
 | 01 | 사람 중심 AI 캠퍼스 비전 선포식 | 행사 사진 | 오른쪽 아래 제목 + 짧은 세로선 뒤 설명 | 03 온마루 학교법인 출범 (영상) |
 | 02 | OUR VISION | 약 60초 영상 | 가운데 'OUR VISION —— EDUCATION / RESEARCH / GLOBAL / GOVERNANCE', 끝에 교명 로고 | 02 OUR VISION (영상) |
 | 03 | QS 세계대학평가 42위 | 포스터형 사진(해 질 녘 본관·동상, 바닥에 빛나는 세계 지도 선) | 오른쪽 아래 제목·설명, 오른쪽 위 작은 로고 | 04 7개 단과대학 (영상) |
-| 04 | 정기기부 Y-MAKER | 응원석 영상 | 영상에 구운 큰 한글 '연세를 향한 / 마음을 가진' → '기부자의 이름 / Y-MAKER'(형광 하늘색) + 오른쪽 아래 제목·설명 | 05 새봄 메이커 (영상) |
+| 04 | 정기기부 Y-MAKER | 응원석 영상 | 영상에 구운 큰 한글 '연세를 향한 / 마음을 가진' → '기부자의 이름 / Y-MAKER'(형광 하늘색) + 오른쪽 아래 제목·설명 | 05 SB 서포터즈 (영상) |
 | 05 | 홍보영상 | 학생 인물 사진(담쟁이 창가, 바시티 재킷) | 오른쪽 아래 제목·설명, 누르면 유튜브 | 01 HV-01 홍보영상 (완성) |
 
 ## 02번 비전 영상, 자세히
@@ -306,7 +306,7 @@ HV-01은 글자가 들어가지 않은 홍보 몽타주라, 연세대 05번(홍�
 - `00_연세대_분석.md`: 장별 구조, 비전 영상의 키워드·장면·글자 움직임, 모바일 차이
 - `01_공통설정.md`: 파일 규격, 작업 순서(기준이미지 → 영상 → 이어 붙이기), 톤, 고정 요소, 공통 프롬프트
 - `02_인물과의상.md`: 여러 컷에 반복되는 학생 A~D, 재킷·가운
-- `HV-02_비전.md` · `HV-03_법인출범.md` · `HV-04_7개단과대학.md` · `HV-05_새봄메이커.md`: 컷 표(초), 카메라·피사체·장소·빛, 안전 영역, **컷별 기준이미지 프롬프트와 영상 프롬프트**
+- `HV-02_비전.md` · `HV-03_법인출범.md` · `HV-04_7개단과대학.md` · `HV-05_SB서포터즈.md`: 컷 표(초), 카메라·피사체·장소·빛, 안전 영역, **컷별 기준이미지 프롬프트와 영상 프롬프트**
 - `요청목록.csv`: 컷 하나에 한 줄(기준이미지·영상 파일 이름, 시간)
 - `0_가이드/`: 글자 안전 영역 그림 3종(BR · VISION · BIG)
 - `1_연세대_참고/`: 연세대 캡처(PC·모바일)와 설명. 레이아웃 참고용이고 사이트에는 쓰지 않아요
@@ -316,7 +316,7 @@ HV-01은 글자가 들어가지 않은 홍보 몽타주라, 연세대 05번(홍�
 02번 가운데 키워드 줄과 05번 큰 타이포는 사이트에 들어가 있고, 영상이 없어도 지금 시간표대로 바뀌어요. `HV-02.mp4`처럼 이름만 맞춰 보내 주시면 넣을게요.
 
 ## 우선순위
-1. HV-02 비전 (가장 눈에 띄는 장) 2. HV-05 새봄 메이커 3. HV-03 법인 출범 4. HV-04 7개 단과대학
+1. HV-02 비전 (가장 눈에 띄는 장) 2. HV-05 SB 서포터즈 3. HV-03 법인 출범 4. HV-04 7개 단과대학
 """
 
 YS_NOTES = {
@@ -348,7 +348,7 @@ def csvt():
             w.writerow([v["code"], v["slide"], s[0], s[1], s[2], s[3], f"{v['code']}_{s[0]}_key.png", f"{v['code']}_{s[0]}.mp4", s[5]])
     return "\ufeff" + b.getvalue()
 
-FN = {"HV-02": "HV-02_비전.md", "HV-03": "HV-03_법인출범.md", "HV-04": "HV-04_7개단과대학.md", "HV-05": "HV-05_새봄메이커.md"}
+FN = {"HV-02": "HV-02_비전.md", "HV-03": "HV-03_법인출범.md", "HV-04": "HV-04_7개단과대학.md", "HV-05": "HV-05_SB서포터즈.md"}
 os.makedirs("/home/claude/pack", exist_ok=True)
 zp = f"/home/claude/pack/{NAME}.zip"
 hv1 = sorted(glob.glob(os.path.join(HV1, "hv01_*.jpg")))

@@ -133,8 +133,8 @@ HERO = [
       cues=[(0, 10, "CARE"), (10, 20, "EDUCATION"), (20, 30, "HEALTH"), (30, 40, "COMMUNITY")], end=(40, 46)),
  dict(c="HV-03", layout="br", title="온마루 학교법인 출범", sub="새봄대학교가 온마루 그룹과 함께 새 학교법인 체제로 새롭게 출발합니다.", href="sub.html?m=0&s=3&t=3", len=10),
  dict(c="HV-04", layout="br", title="돌봄·교육·의료를 잇는 7개 단과대학", sub="30개 학과가 사람을 돌보고 가르치는 일을 함께 배웁니다.", href="sub.html?m=0&s=3&t=0", len=10),
- dict(c="HV-05", layout="br", title="새봄대학교 정기기부 캠페인", sub="작은 정기기부가 만드는 새봄의 큰 변화, 새봄 메이커가 되어 주세요!", href="sub.html?m=0&s=3&t=2", len=15,
-      big=[(1, 6.5, "bl", "<em>새봄</em>을 향한<br>마음을 가진"), (7, 13, "c", "<span>기부자의 이름</span><b>새봄 메이커</b>")]),
+ dict(c="HV-05", layout="br", title="새봄대학교 정기기부 캠페인", sub="작은 정기기부가 만드는 새봄의 큰 변화, SB 서포터즈가 되어 주세요!", href="sub.html?m=0&s=3&t=2", len=15,
+      big=[(1, 6.5, "bl", "<em>새봄</em>을 향한<br>마음을 가진"), (7, 13, "c", "<span>기부자의 이름</span><b>SB 서포터즈</b>")]),
 ]
 def hero_slide(i, d):
     c = d["c"]
