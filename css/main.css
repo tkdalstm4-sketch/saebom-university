@@ -11,7 +11,7 @@
 .tmp{color:var(--faint);font-size:12px;font-weight:600}
 
 /* 1. 비주얼(히어로) — 연세대식: 화면 꽉 찬 슬라이드 5장 + 하단 띠(번호 · 이전 · 정지 · 다음 · 소리) */
-.hero{position:relative;height:calc(100vh - 96px);height:calc(100svh - 96px);max-height:860px;min-height:620px;background:var(--brand-deep);color:#fff;overflow:hidden}
+.hero{position:relative;height:min(100vh, 940px, max(56vw, 560px));height:min(100svh, 940px, max(56vw, 560px));background:var(--brand-deep);color:#fff;overflow:hidden}
 .hero-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
 .hero-slide.on{opacity:1;visibility:visible}
 .hero-link{position:absolute;inset:0;display:block;color:#fff}
@@ -224,7 +224,7 @@
 @media (max-width:640px){
   .sec-hd{flex-wrap:wrap}
   .sec-hd h2{font-size:26px}
-  .hero{max-height:none;height:100vh;height:100svh}
+  .hero{height:100vh;height:100svh}
   .hero-vision .vline{font-size:24px;gap:12px}
   .hero-vision .dash{width:40px;height:2px}
   .hero-vision .vend b{font-size:40px}
