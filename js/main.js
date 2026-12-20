@@ -4,6 +4,20 @@
   //    영상 파일이 들어오면 .ph 안에 <video muted playsinline loop> 를 넣으면 자동으로 재생돼요.
   var hero = document.querySelector(".hero");
   if (hero) {
+    // PC·모바일 영상이 따로 있으면 화면 너비에 맞는 파일과 포스터를 써요 (source media를 모르는 브라우저도 맞춰 줌)
+    var moQ = window.matchMedia("(max-width: 640px)");
+    function pickSrc() {
+      hero.querySelectorAll("video[data-mo]").forEach(function (v) {
+        var want = moQ.matches ? v.dataset.mo : v.dataset.pc;
+        if (!v.dataset.pcPoster) v.dataset.pcPoster = v.getAttribute("poster") || "";
+        var pos = moQ.matches && v.dataset.moPoster ? v.dataset.moPoster : v.dataset.pcPoster;
+        if (pos) v.setAttribute("poster", pos);
+        if (v.currentSrc && v.currentSrc.indexOf(want) === -1) { v.src = want; v.load(); }
+      });
+    }
+    pickSrc();
+    hero.querySelectorAll("video[data-mo]").forEach(function (v) { v.addEventListener("loadstart", pickSrc, { once: true }); });
+    (moQ.addEventListener ? moQ.addEventListener("change", pickSrc) : moQ.addListener(pickSrc));
     var slides = hero.querySelectorAll(".hero-slide"), n = slides.length, cur = 0, timer = null, playing = true;
     var DUR = 7000, numEl = hero.querySelector(".num b"), playBtn = hero.querySelector("[data-play]"), snd = hero.querySelector("[data-sound]");
     hero.style.setProperty("--dur", DUR / 1000 + "s");

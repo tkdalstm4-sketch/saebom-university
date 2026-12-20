@@ -140,7 +140,15 @@ def hero_slide(i, d):
     c = d["c"]
     if os.path.exists(os.path.join(ROOT, "video", c + ".mp4")):
         poster = f' poster="images/{c}-poster.webp"' if os.path.exists(os.path.join(ROOT, "images", c + "-poster.webp")) else ""
-        media = f'<div class="ph dark is-video" data-slot="{c}" data-label="히어로 영상"><video src="video/{c}.mp4"{poster} muted autoplay loop playsinline preload="auto" aria-hidden="true"></video></div>'
+        mo = os.path.exists(os.path.join(ROOT, "video", c + "-MO.mp4"))
+        if mo:
+            # 모바일(640px 이하)은 세로 영상, 그 위는 가로 영상. 포스터는 js/main.js가 화면에 맞춰 바꿔요.
+            mop = f' data-mo-poster="images/{c}-MO-poster.webp"' if os.path.exists(os.path.join(ROOT, "images", c + "-MO-poster.webp")) else ""
+            src = (f'<source src="video/{c}-MO.mp4" type="video/mp4" media="(max-width: 640px)">'
+                   f'<source src="video/{c}.mp4" type="video/mp4">')
+            media = f'<div class="ph dark is-video" data-slot="{c}" data-label="히어로 영상"><video{poster}{mop} data-pc="video/{c}.mp4" data-mo="video/{c}-MO.mp4" muted autoplay loop playsinline preload="auto" aria-hidden="true">{src}</video></div>'
+        else:
+            media = f'<div class="ph dark is-video" data-slot="{c}" data-label="히어로 영상"><video src="video/{c}.mp4"{poster} muted autoplay loop playsinline preload="auto" aria-hidden="true"></video></div>'
     else:
         media = f'<div class="ph dark is-video" data-slot="{c}" data-label="히어로 영상 (제작 전)"></div>'
     lay = d["layout"]; extra = ""
