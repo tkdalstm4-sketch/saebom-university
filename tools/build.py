@@ -14,7 +14,8 @@ I = {
  "pause": '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>',
  "play": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>',
 }
-LOGO = '<span class="logo-ph"><i></i><span>새봄대학교<small>SAEBOM UNIVERSITY</small></span></span>'
+LOGO = '<img class="logo-img" src="images/brand/saebom-univ_horizontal_ko_color.svg" alt="새봄대학교" width="173" height="45">'
+LOGO_W = '<img class="logo-img" src="images/brand/saebom-univ_horizontal_ko_white.svg" alt="새봄대학교" width="154" height="40">'
 
 def head(title, css):
     links = "".join(f'<link rel="stylesheet" href="css/{c}.css">' for c in css)
@@ -26,6 +27,7 @@ def head(title, css):
 <title>{title}</title>
 <meta name="description" content="세종의 새봄대학교 — 온마루 그룹 학교법인이 운영하는 가상의 대학 사이트 뼈대입니다.">
 <meta name="robots" content="noindex">
+<link rel="icon" href="images/brand/saebom-univ_symbol_color.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
 {links}
@@ -92,7 +94,7 @@ FOOTER = f"""<div class="quick" data-quick>
   </div></div>
   <div class="ft-body"><div class="inner">
     <div>
-      {LOGO}
+      {LOGO_W}
       <address>세종특별자치시 새봄대학로 (상세 주소 미정)<br>
       <span class="tel"><b>대표전화</b>000-0000-0000</span> &nbsp; <span class="tel"><b>새봄대학교병원</b>000-0000-0001</span></address>
       <p class="copy">© SAEBOM UNIVERSITY. 이 사이트는 가상의 대학을 소개하는 창작물이에요. 온마루 그룹 학교법인 운영.</p>

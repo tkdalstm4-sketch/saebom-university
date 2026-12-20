@@ -10,7 +10,8 @@
 | `sub.html` | 서브 페이지 틀 — `?m=대메뉴&s=중메뉴&t=소메뉴` 번호로 제목·왼쪽 메뉴가 바뀜 |
 | `sitemap.html` | 사이트맵 |
 | `js/menu.js` | **메뉴 데이터 한 곳** (상단·전체·모바일·사이트맵·서브 메뉴 모두 여기서 그림) |
-| `css/common.css` | 색 변수(`--brand` 3줄은 대학 색 정해지면 교체) · 헤더 · 푸터 |
+| `css/common.css` | 키 컬러(진한 민트 #2B7470 · 로빈 민트 #8FCFCB) · 헤더 · 푸터 |
+| `images/brand/` | 대학 로고(심볼 · 가로형 국문, 컬러·흰색·검정) — 임시본, 원본 SVG 받으면 교체 |
 | `tools/build.py` | 헤더·푸터·홈 내용 → html 3장 생성 (`python3 tools/build.py`) |
 | `tools/make_req.py` | 빈 사진·영상 자리만 모아 요청 zip 생성 |
 

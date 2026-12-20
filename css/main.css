@@ -1,7 +1,7 @@
 /* 새봄대학교 메인(홈) — 섹션 순서는 연세대 메인과 같아요 */
 .sec{padding:120px 0}
 .sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:40px}
-.sec-hd .eyebrow{display:block;font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;margin-bottom:10px}
+.sec-hd .eyebrow{display:block;font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--brand);text-transform:uppercase;margin-bottom:10px}
 .sec-hd h2{font-size:40px;line-height:1.25;letter-spacing:-.03em}
 .more{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap}
 .ctrl{display:flex;gap:8px;align-items:center}
@@ -11,13 +11,13 @@
 .tmp{color:var(--faint);font-size:12px;font-weight:600}
 
 /* 1. 비주얼(히어로) 영상 슬라이드 */
-.hero{position:relative;height:calc(100vh - var(--hd) - 38px);min-height:560px;max-height:920px;background:#2b2f34;color:#fff;overflow:hidden}
+.hero{position:relative;height:calc(100vh - var(--hd) - 38px);min-height:560px;max-height:920px;background:var(--brand-deep);color:#fff;overflow:hidden}
 .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .8s;pointer-events:none}
 .hero-slide.on{opacity:1;pointer-events:auto}
 .hero-slide .ph{position:absolute;inset:0}
 .hero-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 60%)}
 .hero-copy{position:absolute;z-index:2;left:0;right:0;bottom:18%}
-.hero-copy small{display:block;font-size:15px;font-weight:700;letter-spacing:.14em;margin-bottom:18px;opacity:.85}
+.hero-copy small{display:block;font-size:15px;font-weight:700;letter-spacing:.14em;margin-bottom:18px;color:var(--brand-key)}
 .hero-copy h2{font-size:64px;line-height:1.18;letter-spacing:-.035em;font-weight:800}
 .hero-copy p{margin-top:20px;font-size:19px;opacity:.85}
 .hero-ctrl{position:absolute;z-index:3;left:0;right:0;bottom:48px}
@@ -25,7 +25,7 @@
 .hero-ctrl .num{white-space:nowrap;font:700 15px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em}
 .hero-ctrl .num b{font-size:18px}
 .hero-ctrl .bar{width:160px;height:2px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
-.hero-ctrl .bar i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+.hero-ctrl .bar i{position:absolute;inset:0;background:var(--brand-key);transform-origin:left;transform:scaleX(0)}
 .hero.playing .hero-ctrl .bar i{animation:bar var(--dur,7s) linear forwards}
 @keyframes bar{to{transform:scaleX(1)}}
 .hero-ctrl button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;color:#fff}
@@ -39,12 +39,12 @@
 .rail > *{scroll-snap-align:start;flex:0 0 auto}
 .focus-card{width:calc((100% - 48px)/2.4)}
 .focus-card .ph{aspect-ratio:16/10;border-radius:var(--r)}
-.focus-card .tag{display:inline-block;margin-top:20px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--sub)}
+.focus-card .tag{display:inline-block;margin-top:20px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--brand)}
 .focus-card h3{font-size:24px;line-height:1.35;margin-top:6px;letter-spacing:-.02em}
 
 /* 3. 새봄다움 소개 */
 .intro{text-align:center;padding:140px 0 80px}
-.intro small{font-size:14px;font-weight:800;letter-spacing:.2em;color:var(--faint)}
+.intro small{font-size:14px;font-weight:800;letter-spacing:.2em;color:var(--brand)}
 .intro h2{font-family:var(--serif);font-size:52px;line-height:1.3;letter-spacing:-.02em;margin:18px 0 26px;font-weight:700}
 .intro p{max-width:760px;margin:0 auto;font-size:18px;color:var(--sub)}
 
@@ -53,23 +53,23 @@
 .trio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .trio-card{position:relative;border-radius:var(--r);overflow:hidden;color:#fff;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end}
 .trio-card .ph{position:absolute;inset:0}
-.trio-card::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)}
+.trio-card::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(23,60,58,.75),rgba(23,60,58,0) 55%)}
 .trio-card > div{position:relative;z-index:2;padding:34px}
 .trio-card .en{font-size:34px;font-weight:800;letter-spacing:-.02em}
 .trio-card p{margin:8px 0 20px;opacity:.9}
 .trio-card .more{color:#fff}
 
 /* 5. 새봄의 발자취 (연표 슬라이더) */
-.history{position:relative;color:#fff;padding:130px 0 110px;background:#2b2f34;overflow:hidden}
+.history{position:relative;color:#fff;padding:130px 0 110px;background:var(--brand-deep);overflow:hidden}
 .history > .ph{position:absolute;inset:0}
-.history::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.history::after{content:"";position:absolute;inset:0;background:rgba(23,60,58,.55)}
 .history .inner{position:relative;z-index:2}
-.history .sec-hd .eyebrow{color:rgba(255,255,255,.6)}
+.history .sec-hd .eyebrow{color:var(--brand-key)}
 .history .more{color:#fff}
 .history .ctrl button{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
 .tl{gap:0;border-top:1px solid rgba(255,255,255,.35);margin-top:20px}
 .tl-item{width:25%;min-width:260px;padding:30px 30px 0 0;position:relative}
-.tl-item::before{content:"";position:absolute;left:0;top:-6px;width:11px;height:11px;border-radius:50%;background:#fff}
+.tl-item::before{content:"";position:absolute;left:0;top:-6px;width:11px;height:11px;border-radius:50%;background:var(--brand-key)}
 .tl-item b{display:block;font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1}
 .tl-item p{margin-top:14px;font-size:15px;opacity:.85}
 
@@ -91,12 +91,12 @@
 /* 8. 새봄소식 탭 3개 */
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tab{height:44px;padding:0 22px;border-radius:22px;border:1px solid var(--line);font-weight:700;font-size:15px;color:var(--sub)}
-.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
 .news-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:24px}
 .news-card .ph{aspect-ratio:16/10;border-radius:var(--r)}
 .news-card:first-child{grid-row:span 2}
 .news-card:first-child .ph{aspect-ratio:auto;height:calc(100% - 110px);min-height:360px}
-.news-card .cat{display:block;margin-top:16px;font-size:12px;font-weight:800;color:var(--sub);letter-spacing:.04em}
+.news-card .cat{display:block;margin-top:16px;font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.04em}
 .news-card h3{font-size:18px;line-height:1.45;margin-top:4px;letter-spacing:-.01em}
 .news-card:first-child h3{font-size:26px}
 .news-card time{display:block;margin-top:8px;font-size:13px;color:var(--faint)}
@@ -111,7 +111,7 @@
 .notice-tabs .tab{height:36px;padding:0 16px;font-size:14px}
 .n-list li{border-bottom:1px solid var(--line)}
 .n-list a{display:flex;gap:20px;align-items:center;padding:18px 0}
-.n-list .badge{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--sub);background:var(--brand-soft);border-radius:4px;padding:3px 8px}
+.n-list .badge{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:4px;padding:3px 8px}
 .n-list .t{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .n-list time{flex:0 0 auto;font-size:14px;color:var(--faint)}
 .cal{border:1px solid var(--line);border-radius:var(--r);padding:26px}
@@ -122,36 +122,36 @@
 .cal th{font-weight:700;color:var(--faint);padding:6px 0;font-size:12px}
 .cal td{padding:4px 0}
 .cal td span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%}
-.cal td.ev span{background:var(--ink);color:#fff;font-weight:700}
-.cal td.today span{outline:2px solid var(--ink)}
+.cal td.ev span{background:var(--brand);color:#fff;font-weight:700}
+.cal td.today span{outline:2px solid var(--brand-key)}
 .cal td.out{color:#cdd1d6}
 .cal th:first-child,.cal td:first-child:not(.out){color:#c0392b}
 .cal-ev{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;font-size:14px}
 .cal-ev li{display:flex;gap:14px;padding:5px 0}
-.cal-ev b{flex:0 0 92px;color:var(--sub);font-weight:700}
+.cal-ev b{flex:0 0 92px;color:var(--brand);font-weight:700}
 
 /* 11. 주요 서비스 */
 .services{padding:80px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .svc{gap:12px}
 .svc a{width:calc((100% - 84px)/8);min-width:120px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 6px;border-radius:var(--r);font-size:15px;font-weight:700;text-align:center}
 .svc a:hover{background:var(--brand-soft)}
-.svc i{width:56px;height:56px;border-radius:16px;background:var(--ph);display:grid;place-items:center;font-style:normal;font:700 10px/1 ui-monospace,Menlo,monospace;color:var(--ph-ink)}
+.svc i{width:56px;height:56px;border-radius:16px;background:var(--brand-soft);display:grid;place-items:center;font-style:normal;font:700 10px/1 ui-monospace,Menlo,monospace;color:var(--ph-ink)}
 
 /* 12. 숫자로 보는 새봄 */
-.numbers{position:relative;color:#fff;background:#2b2f34;overflow:hidden}
+.numbers{position:relative;color:#fff;background:var(--brand-deep);overflow:hidden}
 .numbers > .ph{position:absolute;inset:0}
-.numbers::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.numbers::after{content:"";position:absolute;inset:0;background:rgba(23,60,58,.6)}
 .numbers .inner{position:relative;z-index:2}
-.numbers .sec-hd .eyebrow{color:rgba(255,255,255,.6)}
+.numbers .sec-hd .eyebrow{color:var(--brand-key)}
 .num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.2)}
-.num-grid div{background:rgba(30,33,37,.55);padding:36px 30px}
+.num-grid div{background:rgba(23,60,58,.55);padding:36px 30px}
 .num-grid small{font-size:14px;opacity:.75}
 .num-grid b{display:block;font-size:52px;font-weight:800;letter-spacing:-.02em;margin-top:8px;line-height:1.1}
-.num-grid b em{font-style:normal;font-size:20px;margin-left:4px}
+.num-grid b em{color:var(--brand-key);font-style:normal;font-size:20px;margin-left:4px}
 
 /* 13. 커뮤니티 */
 .community .sns-row{display:flex;gap:10px;flex-wrap:wrap}
-.community .sns-row a{height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;display:inline-flex;align-items:center;font-size:14px;font-weight:700}
+.community .sns-row a{color:var(--brand);height:44px;padding:0 18px;border:1px solid #cfe7e5;border-radius:22px;display:inline-flex;align-items:center;font-size:14px;font-weight:700}
 .feed-card{width:calc((100% - 120px)/6);min-width:180px}
 .feed-card .ph{aspect-ratio:1;border-radius:var(--r)}
 .feed-card p{margin-top:10px;font-size:13px;color:var(--sub)}
