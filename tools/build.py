@@ -120,22 +120,24 @@ def ph(code, label, cls=""):
     return f'<div class="ph{(" " + cls) if cls else ""}" data-slot="{code}" data-label="{label}"></div>'
 
 # ---------------- 홈 ----------------
-# 히어로: 연세대 메인 비주얼처럼 화면 꽉 찬 슬라이드 5장 (영상 2 + 사진 3). 파일은 히어로 요청 zip 참고.
-# (코드, 종류, 작은 제목, 큰 제목, 설명)  ← 글자는 모두 임시
-HERO = [("HV-01", "영상", "새봄대학교 홍보영상", "새봄다움", "다시 오는 봄처럼, 누구나 새로 시작할 수 있는 배움을 엽니다."),
-        ("HV-02", "사진", "온마루 학교법인 출범 선포식", "새로운 봄을<br>함께 시작합니다", "새봄대학교가 온마루 그룹과 함께 새 학교법인 체제로 출범했습니다."),
-        ("HV-03", "사진", "2026 새봄 교육 성과", "숫자로 증명하는<br>새봄의 교육", "성과 문구 자리 — 수치가 정해지면 넣어요."),
-        ("HV-04", "영상", "새봄대학교 정기기부 캠페인", "새봄 메이커가<br>되어 주세요", "작은 정기기부가 만드는 새봄의 큰 변화"),
-        ("HV-05", "사진", "OUR VISION — PARTNERSHIP", "함께 배우고<br>함께 자라는 새봄", "세종에서 함께 자라는 대학, 새봄대학교")]
-def hero_slide(i, c, kind, s, h, p):
+# 히어로: 연세대 메인 비주얼 배치 — 화면 가득 슬라이드, 오른쪽 아래에 굵은 제목 1줄 + 설명 1줄(오른쪽 정렬), 그 아래 01/05 · 이전 · 정지 · 다음.
+# 작은 머리말·'자세히 보기' 버튼 없이 슬라이드 전체가 링크. 파일은 히어로 요청 zip 참고.
+# (코드, 종류, 제목, 설명, 링크)
+HERO = [("HV-01", "영상", "새봄대학교 홍보영상", "'새봄다움'을 바탕으로, 다시 오는 봄처럼 누구나 새로 시작할 수 있는 배움을 엽니다.", "sub.html?m=5&s=0"),
+        ("HV-02", "사진", "온마루 학교법인 출범", "새봄대학교가 온마루 그룹과 함께 새 학교법인 체제로 새롭게 출발합니다.", "sub.html?m=0&s=3&t=3"),
+        ("HV-03", "사진", "돌봄·교육·의료를 잇는 대학", "7개 단과대학 30개 학과가 사람을 돌보고 가르치는 일을 함께 배웁니다.", "sub.html?m=0&s=3&t=0"),
+        ("HV-04", "영상", "새봄대학교 정기기부 캠페인", "작은 정기기부가 만드는 새봄의 큰 변화, 새봄 메이커가 되어 주세요!", "sub.html?m=0&s=3&t=2"),
+        ("HV-05", "사진", "함께 배우고 함께 자라는 새봄", "세종에서 지역과 함께 자라는 대학, 새봄대학교의 비전을 소개합니다.", "sub.html?m=0&s=1&t=2")]
+def hero_slide(i, c, kind, h, p, href):
     vid = kind == "영상"
     if vid and os.path.exists(os.path.join(ROOT, "video", c + ".mp4")):
         poster = f' poster="images/{c}-poster.webp"' if os.path.exists(os.path.join(ROOT, "images", c + "-poster.webp")) else ""
         media = (f'<div class="ph dark is-video" data-slot="{c}" data-label="히어로 영상"><video src="video/{c}.mp4"{poster} muted autoplay loop playsinline preload="auto" aria-hidden="true"></video></div>')
     else:
         media = (f'<div class="ph dark{" is-video" if vid else ""}" data-slot="{c}" data-label="히어로 {kind} (PC·모바일 2벌, 제작 전)"></div>')
-    return (f'<div class="hero-slide{" on" if i == 0 else ""}" data-kind="{kind}" role="group" aria-roledescription="slide" aria-label="{i+1} / {len(HERO)}">{media}'
-            f'<div class="hero-copy"><div class="inner"><small>{s}</small><h2>{h}</h2><p>{p}</p><a class="hero-more" href="#">자세히 보기 →</a></div></div></div>')
+    return (f'<div class="hero-slide{" on" if i == 0 else ""}" data-kind="{kind}" role="group" aria-roledescription="slide" aria-label="{i+1} / {len(HERO)}">'
+            f'<a class="hero-link" href="{href}">{media}'
+            f'<div class="hero-copy"><div class="inner"><strong>{h}</strong><p>{p}</p></div></div></a></div>')
 hero = "".join(hero_slide(i, *x) for i, x in enumerate(HERO))
 
 FOCUS = [("FC-01", "NOTICE", "2027학년도 신입생 모집 안내"), ("FC-02", "CAMPUS", "새봄 캠퍼스 정기 견학 신청"), ("FC-03", "GROUP", "온마루 그룹과 함께하는 새봄"),
