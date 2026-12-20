@@ -129,7 +129,11 @@ HERO = [("HV-01", "영상", "새봄대학교 홍보영상", "새봄다움", "다
         ("HV-05", "사진", "OUR VISION — PARTNERSHIP", "함께 배우고<br>함께 자라는 새봄", "세종에서 함께 자라는 대학, 새봄대학교")]
 def hero_slide(i, c, kind, s, h, p):
     vid = kind == "영상"
-    media = (f'<div class="ph dark{" is-video" if vid else ""}" data-slot="{c}" data-label="히어로 {kind} (PC·모바일 2벌, 제작 전)"></div>')
+    if vid and os.path.exists(os.path.join(ROOT, "video", c + ".mp4")):
+        poster = f' poster="images/{c}-poster.webp"' if os.path.exists(os.path.join(ROOT, "images", c + "-poster.webp")) else ""
+        media = (f'<div class="ph dark is-video" data-slot="{c}" data-label="히어로 영상"><video src="video/{c}.mp4"{poster} muted autoplay loop playsinline preload="auto" aria-hidden="true"></video></div>')
+    else:
+        media = (f'<div class="ph dark{" is-video" if vid else ""}" data-slot="{c}" data-label="히어로 {kind} (PC·모바일 2벌, 제작 전)"></div>')
     return (f'<div class="hero-slide{" on" if i == 0 else ""}" data-kind="{kind}" role="group" aria-roledescription="slide" aria-label="{i+1} / {len(HERO)}">{media}'
             f'<div class="hero-copy"><div class="inner"><small>{s}</small><h2>{h}</h2><p>{p}</p><a class="hero-more" href="#">자세히 보기 →</a></div></div></div>')
 hero = "".join(hero_slide(i, *x) for i, x in enumerate(HERO))

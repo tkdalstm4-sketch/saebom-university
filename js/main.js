@@ -13,12 +13,17 @@
       cur = (i + n) % n;
       var sl = slides[cur]; sl.classList.add("on");
       var v = sl.querySelector("video");
-      hero.classList.toggle("has-video", sl.dataset.kind === "영상");
+      // 소리 버튼은 소리가 든 영상(data-audio="on")이 있는 장에서만 보여요
+      hero.classList.toggle("has-video", !!v && sl.dataset.audio === "on");
       if (v) { v.currentTime = 0; if (playing) v.play().catch(function () {}); }
       numEl.textContent = String(cur + 1).padStart(2, "0");
-      hero.classList.remove("playing"); void hero.offsetWidth; if (playing) hero.classList.add("playing");
       clearTimeout(timer);
-      if (playing) timer = setTimeout(function () { show(cur + 1); }, v && v.duration ? Math.max(DUR, v.duration * 1000) : DUR);
+      // 영상이 있는 장은 영상 길이만큼 보여 준 뒤 다음 장으로 넘어가요 (영상 정보가 늦게 오면 그때 다시 맞춰요)
+      var ms = v && v.duration ? Math.max(DUR, v.duration * 1000) : DUR;
+      hero.style.setProperty("--dur", ms / 1000 + "s");
+      hero.classList.remove("playing"); void hero.offsetWidth; if (playing) hero.classList.add("playing");
+      if (playing) timer = setTimeout(function () { show(cur + 1); }, ms);
+      if (v && !v.duration) v.addEventListener("loadedmetadata", function () { if (slides[cur] === sl) show(cur); }, { once: true });
     }
     hero.querySelector("[data-prev]").addEventListener("click", function () { show(cur - 1); });
     hero.querySelector("[data-next]").addEventListener("click", function () { show(cur + 1); });
