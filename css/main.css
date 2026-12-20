@@ -86,7 +86,7 @@
 .trio{padding:40px 0 140px}
 .trio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .trio-card{position:relative;border-radius:var(--r);overflow:hidden;color:#fff;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end}
-.trio-card .ph{position:absolute;inset:0}
+.trio-card .ph{position:absolute;inset:0;padding:0;z-index:0}
 .trio-card::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(23,60,58,.75),rgba(23,60,58,0) 55%)}
 .trio-card > div{position:relative;z-index:2;padding:34px}
 .trio-card .en{font-size:34px;font-weight:800;letter-spacing:-.02em}
