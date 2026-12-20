@@ -170,7 +170,9 @@
 .svc{gap:12px}
 .svc a{width:calc((100% - 84px)/8);min-width:120px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 6px;border-radius:var(--r);font-size:15px;font-weight:700;text-align:center}
 .svc a:hover{background:var(--brand-soft)}
-.svc i{width:56px;height:56px;border-radius:16px;background:var(--brand-soft);display:grid;place-items:center;font-style:normal;font:700 10px/1 ui-monospace,Menlo,monospace;color:var(--ph-ink)}
+.svc i{width:56px;height:56px;border-radius:16px;background:var(--brand-soft);display:grid;place-items:center;color:var(--brand)}
+.svc i svg{width:26px;height:26px}
+.svc a:hover i{background:var(--brand);color:#fff}
 
 /* 12. 숫자로 보는 새봄 */
 .numbers{position:relative;color:#fff;background:var(--brand-deep);overflow:hidden}
