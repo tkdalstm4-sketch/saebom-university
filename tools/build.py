@@ -76,7 +76,10 @@ HEADER = f"""<div class="skip"><a href="#main">본문 바로가기</a><a href="#
 </div>
 """
 
-def qk(items): return "<ul>" + "".join(f'<li><a href="#"><i></i>{t}</a></li>' for t in items) + "</ul>"
+QK = {"증명서 발급": "4&s=4", "장학금": "4&s=3", "학사일정": "4&s=0&t=0", "학사행정": "4&s=0&t=1", "온라인 도우미": "4&s=5", "브로슈어": "5&s=1",
+      "학부 입학안내": "2&s=0&t=0", "대학원 입학안내": "2&s=0&t=1", "캠퍼스 가이드": "0&s=6&t=1", "견학 신청": "0&s=5&t=2", "채용공고": "6&s=2",
+      "교내 전화번호": "0&s=6&t=4", "대관 예약": "3&s=3&t=4", "오시는 길": "0&s=6&t=6"}
+def qk(items): return "<ul>" + "".join(f'<li><a href="sub.html?m={QK[t]}"><i></i>{t}</a></li>' for t in items) + "</ul>"
 FOOTER = f"""<div class="quick" data-quick>
   <div class="qk-box" role="dialog" aria-label="퀵 서비스">
     <div class="qk-tabs"><button type="button" class="qk-tab" aria-selected="true">새봄인</button><button type="button" class="qk-tab" aria-selected="false">예비 새봄인</button><button type="button" class="qk-tab" aria-selected="false">일반인</button></div>
@@ -89,16 +92,16 @@ FOOTER = f"""<div class="quick" data-quick>
 <button type="button" class="top-btn" data-top>TOP</button>
 <footer class="ft" id="footer">
   <div class="ft-links"><div class="inner">
-    <ul><li><a href="#">채용공고</a></li><li><a href="#">입찰공고</a></li><li><a href="#" class="em">개인정보처리방침</a></li><li><a href="#">대학정보공시</a></li><li><a href="#">정보공개</a></li><li><a href="#">법적고지</a></li><li><a href="sitemap.html">사이트맵</a></li></ul>
+    <ul><li><a href="sub.html?m=6&s=2">채용공고</a></li><li><a href="sub.html?m=6&s=3">입찰공고</a></li><li><a href="sub.html?m=6&s=5&t=1" class="em">개인정보처리방침</a></li><li><a href="sub.html?m=6&s=4&t=3">대학정보공시</a></li><li><a href="sub.html?m=6&s=4&t=0">정보공개</a></li><li><a href="sub.html?m=6&s=6">법적고지</a></li><li><a href="sitemap.html">사이트맵</a></li></ul>
     <div class="family" data-family><button type="button">관련 사이트</button>
-      <ul><li><a href="#">학교법인 (이름 미정)</a></li><li><a href="{HOSPITAL}">새봄대학교병원</a></li><li><a href="#">온마루 의료재단</a></li><li><a href="#">온마루 그룹</a></li><li><a href="#">새봄대학교 총동문회</a></li><li><a href="#">새봄 동문회관</a></li></ul>
+      <ul><li><a href="sub.html?m=0&s=3&t=3">온마루 학교법인</a></li><li><a href="{HOSPITAL}">새봄대학교병원</a></li><li><a href="#">온마루 의료재단</a></li><li><a href="#">온마루 그룹</a></li><li><a href="#">새봄대학교 총동문회</a></li><li><a href="#">새봄 동문회관</a></li></ul>
     </div>
   </div></div>
   <div class="ft-body"><div class="inner">
     <div>
       {LOGO_W}
-      <address>세종특별자치시 새봄대학로 (상세 주소 미정)<br>
-      <span class="tel"><b>대표전화</b>000-0000-0000</span> &nbsp; <span class="tel"><b>새봄대학교병원</b>000-0000-0001</span></address>
+      <address>세종특별자치시 새봄대학로 1<br>
+      <span class="tel"><b>대표전화</b>044-000-1000</span> &nbsp; <span class="tel"><b>새봄대학교병원</b>1500-0000</span></address>
       <p class="copy">© SAEBOM UNIVERSITY. 이 사이트는 가상의 대학을 소개하는 창작물이에요. 온마루 그룹 학교법인 운영.</p>
     </div>
     <div class="sns" aria-label="소셜미디어"><a href="#" aria-label="유튜브">YT</a><a href="#" aria-label="인스타그램">IG</a><a href="#" aria-label="페이스북">FB</a><a href="#" aria-label="블로그">BL</a><a href="#" aria-label="링크드인">IN</a></div>
@@ -138,7 +141,7 @@ focus = "".join(f'<a class="focus-card" href="#">{ph(c, "포커스")}<span class
 TRIO = [("CD-01", "History", "새봄이 걸어온 길", "브로슈어 보기"), ("CD-02", "Research", "아이와 가족을 위한 연구", "연구 보기"), ("CD-03", "Giving to", "새봄의 내일에 함께해 주세요", "발전기금 안내")]
 trio = "".join(f'<a class="trio-card" href="#">{ph(c, en, "dark")}<div><span class="en">{en}</span><p>{p}</p><span class="more">{m} →</span></div></a>' for c, en, p, m in TRIO)
 
-TL = [("19??", "새봄대학교 개교 (연도 미정)"), ("20??", "대학원 설치"), ("2012", "새봄대학교병원 개원 · 세종"), ("20??", "○○대학 신설"), ("2026", "온마루 그룹 합류 · 학교법인 출범"), ("2027", "다음 봄 (예정)")]
+TL = [("1955", "연기군 교원양성학교 개교"), ("1979", "4년제 새봄대학 인가"), ("1988", "종합대학 새봄대학교 승격"), ("1996", "교육대학원 개원"), ("2005", "의과대학 신설"), ("2012", "세종 캠퍼스 이전 · 새봄대학교병원 개원"), ("2025", "개교 70주년 · 새봄 비전 2035"), ("2026", "온마루 그룹 합류 · 온마루 학교법인 출범")]
 tl = "".join(f'<div class="tl-item"><b>{y}</b><p>{t}</p></div>' for y, t in TL)
 
 COLS = [("CL-%02d" % (i + 1), t, w) for i, (t, w) in enumerate([
@@ -170,7 +173,7 @@ notice = "".join(f'<li><a href="#"><span class="badge">{b}</span><span class="t"
 SVC = ["포털", "도서관", "LMS", "웹메일", "증명서", "학사일정", "셔틀버스", "오늘의 식단", "대관 예약", "교내 전화번호"]
 svc = "".join(f'<a href="#"><i>ICON</i>{s}</a>' for s in SVC)
 
-NUMS = [("단과대학", "○○", "개"), ("학과·전공", "○○", "개"), ("재학생", "○,○○○", "명"), ("전임교원", "○○○", "명"), ("새봄대학교병원 병상", "약 300", "병상"), ("국제 협력 대학", "○○", "곳"), ("연구소", "○○", "곳"), ("개교", "19??", "년")]
+NUMS = [("단과대학", "7", "개"), ("학과·전공", "30", "개"), ("재학생", "약 9,000", "명"), ("전임교원", "438", "명"), ("새봄대학교병원 병상", "약 300", "병상"), ("국제 협력 대학", "46", "곳"), ("연구소", "18", "곳"), ("개교", "1955", "년")]
 nums = "".join(f'<div><small>{a}</small><b>{b}<em>{c}</em></b></div>' for a, b, c in NUMS)
 
 FEED = ["첫눈 내린 본관 앞", "도서관 열람실의 밤", "겨울 음악회 리허설", "새봄 잔디광장", "학생식당 오늘의 메뉴", "졸업 사진 촬영 날"]
@@ -269,7 +272,7 @@ INDEX = f"""<main id="main">
 <section class="sec numbers">
   {ph("NB-00", "숫자 섹션 배경", "dark")}
   <div class="inner">
-    <div class="sec-hd"><div><span class="eyebrow">Saebom in Numbers</span><h2>숫자로 보는 새봄</h2></div><span class="tmp" style="color:rgba(255,255,255,.6)">○ 표시는 정해지면 채워요</span></div>
+    <div class="sec-hd"><div><span class="eyebrow">Saebom in Numbers</span><h2>숫자로 보는 새봄</h2></div><span class="tmp" style="color:rgba(255,255,255,.6)">2026.04.01 대학정보공시 기준</span></div>
     <div class="num-grid">{nums}</div>
   </div>
 </section>

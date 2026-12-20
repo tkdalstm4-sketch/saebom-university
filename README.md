@@ -7,6 +7,7 @@
 | 경로 | 내용 |
 |---|---|
 | `index.html` | 홈 (14개 섹션) |
+| `pages/` | 서브 페이지 본문 104쪽 (`tools/content/s*.py` 에서 `python3 tools/build_pages.py` 로 만들어요) |
 | `sub.html` | 서브 페이지 틀 — `?m=대메뉴&s=중메뉴&t=소메뉴` 번호로 제목·왼쪽 메뉴가 바뀜 |
 | `sitemap.html` | 사이트맵 |
 | `js/menu.js` | **메뉴 데이터 한 곳** (상단·전체·모바일·사이트맵·서브 메뉴 모두 여기서 그림) |
