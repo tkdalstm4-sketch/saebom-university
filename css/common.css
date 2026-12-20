@@ -41,7 +41,8 @@ img,video{display:block;max-width:100%}
 .ph::after{content:attr(data-slot) "  " attr(data-label);position:absolute;left:12px;bottom:10px;font:600 11px/1.3 ui-monospace,Menlo,monospace;color:var(--ph-ink);letter-spacing:.02em;white-space:pre}
 .ph.is-video::before{content:"▶ VIDEO";position:absolute;right:12px;top:10px;font:700 10px/1 ui-monospace,Menlo,monospace;color:var(--ph-ink);border:1px solid var(--ph-ink);padding:4px 6px;border-radius:4px}
 .ph.dark{background:#24524f}.ph.dark::after,.ph.dark.is-video::before{color:#8FCFCB;border-color:#8FCFCB}
-.ph > img,.ph > video{width:100%;height:100%;object-fit:cover}
+.ph > img,.ph > video{display:block;width:100%;height:100%;object-fit:cover}
+.ph:has(> img){padding:0 !important}
 .ph:has(> img)::after,.ph:has(> video)::after,.ph:has(> video)::before{display:none}
 
 /* 로고 */
