@@ -11,7 +11,7 @@
 .tmp{color:var(--faint);font-size:12px;font-weight:600}
 
 /* 1. 비주얼(히어로) — 연세대식: 화면 꽉 찬 슬라이드 5장 + 하단 띠(번호 · 이전 · 정지 · 다음 · 소리) */
-.hero{position:relative;height:100vh;height:100svh;max-height:900px;min-height:620px;background:var(--brand-deep);color:#fff;overflow:hidden}
+.hero{position:relative;height:calc(100vh - 96px);height:calc(100svh - 96px);max-height:860px;min-height:620px;background:var(--brand-deep);color:#fff;overflow:hidden}
 .hero-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
 .hero-slide.on{opacity:1;visibility:visible}
 .hero-link{position:absolute;inset:0;display:block;color:#fff}
@@ -40,6 +40,31 @@
 .hero-util button svg{width:18px;height:18px}
 .hero-util [data-sound]{display:none}
 .hero.has-video .hero-util [data-sound]{display:grid}
+/* 02 비전: 가운데 큰 영문 한 줄 'OUR VISION —— 키워드' (연세대 메인 2번 슬라이드 구조)
+   'OUR VISION'과 선은 고정, 키워드만 장면마다 바뀌어요. 줄 전체는 가장 긴 키워드 기준으로 가운데 정렬. */
+.hero-vision{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero-vision .vline{display:flex;align-items:center;gap:22px;font-size:44px;line-height:1;font-weight:800;letter-spacing:-.01em;margin-top:-1%}
+.hero-vision .dash{display:block;width:84px;height:3px;background:#fff;transform-origin:left;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.7,.2,1) .2s}
+.hero-slide.on .hero-vision .dash{transform:scaleX(1)}
+.hero-vision .vline>b{opacity:0;transition:opacity .6s}
+.hero-slide.on .hero-vision .vline>b{opacity:1}
+.hero-vision .kws{position:relative;display:block}
+.hero-vision .sizer{visibility:hidden}
+.hero-vision .kws .kw{position:absolute;left:0;top:0;white-space:nowrap}
+.hero-vision .kw,.hero-big .kw{opacity:0;filter:blur(8px);transform:translateY(10px);transition:opacity .7s,filter .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.hero-vision .kw.on,.hero-big .kw.on{opacity:1;filter:none;transform:none}
+.hero-vision.is-end .vline{opacity:0;transition:opacity .5s}
+.hero-vision .vend{position:absolute;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero-vision .vend b{font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.hero-vision .vend small{font-size:22px;font-weight:600;letter-spacing:.18em}
+/* 05 기부: 화면을 채우는 큰 한글 타이포 (연세대 메인 4번 슬라이드 구조) */
+.hero-big{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-big p{position:absolute;margin:0;color:#fff;font-weight:900;letter-spacing:-.05em;line-height:1.02;text-shadow:0 4px 24px rgba(0,0,0,.25)}
+.hero-big em{font-style:normal;color:var(--brand-key)}
+.hero-big .big-bl{left:3%;bottom:8%;font-size:clamp(56px,8.4vw,128px)}
+.hero-big .big-c{left:0;right:0;top:50%;margin-top:-8%;text-align:center}
+.hero-big .big-c span{display:block;font-size:clamp(48px,7.4vw,112px)}
+.hero-big .big-c b{display:block;font-size:clamp(72px,11.6vw,176px);color:var(--brand-key);font-weight:900;letter-spacing:-.04em}
 
 /* 2. 새봄 포커스 슬라이드 */
 .focus{padding-top:90px}
@@ -199,7 +224,15 @@
 @media (max-width:640px){
   .sec-hd{flex-wrap:wrap}
   .sec-hd h2{font-size:26px}
-  .hero{max-height:none}
+  .hero{max-height:none;height:100vh;height:100svh}
+  .hero-vision .vline{font-size:24px;gap:12px}
+  .hero-vision .dash{width:40px;height:2px}
+  .hero-vision .vend b{font-size:40px}
+  .hero-vision .vend small{font-size:14px}
+  .hero-big .big-bl{left:20px;bottom:auto;top:30%;font-size:15vw}
+  .hero-big .big-c{margin-top:-30%}
+  .hero-big .big-c span{font-size:11vw}
+  .hero-big .big-c b{font-size:17vw}
   .hero-slide .ph::after,.hero-slide .ph.is-video::before{left:20px}
   .home .quick{bottom:24px}
   .hero-copy{bottom:120px}

@@ -19,12 +19,23 @@
       numEl.textContent = String(cur + 1).padStart(2, "0");
       clearTimeout(timer);
       // 영상이 있는 장은 영상 길이만큼 보여 준 뒤 다음 장으로 넘어가요 (영상 정보가 늦게 오면 그때 다시 맞춰요)
-      var ms = v && v.duration ? Math.max(DUR, v.duration * 1000) : DUR;
+      var ms = v && v.duration ? Math.max(DUR, v.duration * 1000) : (sl.dataset.len ? sl.dataset.len * 1000 : DUR);
+      startAt = performance.now();
       hero.style.setProperty("--dur", ms / 1000 + "s");
       hero.classList.remove("playing"); void hero.offsetWidth; if (playing) hero.classList.add("playing");
       if (playing) timer = setTimeout(function () { show(cur + 1); }, ms);
       if (v && !v.duration) v.addEventListener("loadedmetadata", function () { if (slides[cur] === sl) show(cur); }, { once: true });
     }
+    // 영상 속 시간에 맞춰 가운데 키워드·큰 타이포를 바꿔요 (영상이 없으면 슬라이드가 보인 시간 기준)
+    var startAt = performance.now();
+    setInterval(function () {
+      var sl = slides[cur], v = sl.querySelector("video"), cues = sl.querySelectorAll(".kw");
+      if (!cues.length) return;
+      var t = v && v.readyState > 0 ? v.currentTime : (performance.now() - startAt) / 1000 % (Number(sl.dataset.len) || 10);
+      cues.forEach(function (k) { k.classList.toggle("on", t >= Number(k.dataset.t0) && t < Number(k.dataset.t1)); });
+      var vis = sl.querySelector(".hero-vision"), end = sl.querySelector(".vend");
+      if (vis && end) vis.classList.toggle("is-end", end.classList.contains("on"));
+    }, 100);
     hero.querySelector("[data-prev]").addEventListener("click", function () { show(cur - 1); });
     hero.querySelector("[data-next]").addEventListener("click", function () { show(cur + 1); });
     playBtn.addEventListener("click", function () {

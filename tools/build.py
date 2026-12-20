@@ -120,25 +120,48 @@ def ph(code, label, cls=""):
     return f'<div class="ph{(" " + cls) if cls else ""}" data-slot="{code}" data-label="{label}"></div>'
 
 # ---------------- 홈 ----------------
-# 히어로: 연세대 메인 비주얼 배치 — 화면 가득 슬라이드, 오른쪽 아래에 굵은 제목 1줄 + 설명 1줄(오른쪽 정렬), 그 아래 01/05 · 이전 · 정지 · 다음.
-# 작은 머리말·'자세히 보기' 버튼 없이 슬라이드 전체가 링크. 파일은 히어로 요청 zip 참고.
-# (코드, 종류, 제목, 설명, 링크)
-HERO = [("HV-01", "영상", "새봄대학교 홍보영상", "'새봄다움'을 바탕으로, 다시 오는 봄처럼 누구나 새로 시작할 수 있는 배움을 엽니다.", "sub.html?m=5&s=0"),
-        ("HV-02", "영상", "온마루 학교법인 출범", "새봄대학교가 온마루 그룹과 함께 새 학교법인 체제로 새롭게 출발합니다.", "sub.html?m=0&s=3&t=3"),
-        ("HV-03", "영상", "돌봄·교육·의료를 잇는 대학", "7개 단과대학 30개 학과가 사람을 돌보고 가르치는 일을 함께 배웁니다.", "sub.html?m=0&s=3&t=0"),
-        ("HV-04", "영상", "새봄대학교 정기기부 캠페인", "작은 정기기부가 만드는 새봄의 큰 변화, 새봄 메이커가 되어 주세요!", "sub.html?m=0&s=3&t=2"),
-        ("HV-05", "영상", "함께 배우고 함께 자라는 새봄", "세종에서 지역과 함께 자라는 대학, 새봄대학교의 비전을 소개합니다.", "sub.html?m=0&s=1&t=2")]
-def hero_slide(i, c, kind, h, p, href):
-    vid = kind == "영상"
-    if vid and os.path.exists(os.path.join(ROOT, "video", c + ".mp4")):
+# 히어로: 연세대 메인 비주얼 구조 (2026-12-20 다시 확인)
+#  - 사진·영상 위에 오른쪽 아래 제목 1줄 + 설명 1줄 (01·03·04·05)
+#  - 02 비전 영상: 가운데 큰 영문 'OUR VISION —— 키워드'가 장면마다 바뀜, 오른쪽 아래 글자 없음, 끝에 교명 로고
+#  - 05 기부 영상: 화면을 채우는 큰 한글 타이포가 장면마다 바뀜 + 오른쪽 아래 제목·설명
+# 연세대는 글자를 영상에 구워 넣었지만, 새봄은 사이트 글자로 얹어요(모바일에서 잘리지 않고, 나중에 고치기 쉬움).
+# 영상 속 시간(초)에 맞춰 글자가 바뀌므로 영상은 요청 zip의 초 단위 컷 표를 따라 만들어요.
+# cues: (시작초, 끝초, 글자), len: 영상이 없을 때 미리보기 길이(초)
+HERO = [
+ dict(c="HV-01", layout="br", title="새봄대학교 홍보영상", sub="'새봄다움'을 바탕으로, 다시 오는 봄처럼 누구나 새로 시작할 수 있는 배움을 엽니다.", href="sub.html?m=5&s=0"),
+ dict(c="HV-02", layout="vision", href="sub.html?m=0&s=1&t=2", len=46,
+      cues=[(0, 10, "CARE"), (10, 20, "EDUCATION"), (20, 30, "HEALTH"), (30, 40, "COMMUNITY")], end=(40, 46)),
+ dict(c="HV-03", layout="br", title="온마루 학교법인 출범", sub="새봄대학교가 온마루 그룹과 함께 새 학교법인 체제로 새롭게 출발합니다.", href="sub.html?m=0&s=3&t=3", len=10),
+ dict(c="HV-04", layout="br", title="돌봄·교육·의료를 잇는 7개 단과대학", sub="30개 학과가 사람을 돌보고 가르치는 일을 함께 배웁니다.", href="sub.html?m=0&s=3&t=0", len=10),
+ dict(c="HV-05", layout="br", title="새봄대학교 정기기부 캠페인", sub="작은 정기기부가 만드는 새봄의 큰 변화, 새봄 메이커가 되어 주세요!", href="sub.html?m=0&s=3&t=2", len=15,
+      big=[(1, 6.5, "bl", "<em>새봄</em>을 향한<br>마음을 가진"), (7, 13, "c", "<span>기부자의 이름</span><b>새봄 메이커</b>")]),
+]
+def hero_slide(i, d):
+    c = d["c"]
+    if os.path.exists(os.path.join(ROOT, "video", c + ".mp4")):
         poster = f' poster="images/{c}-poster.webp"' if os.path.exists(os.path.join(ROOT, "images", c + "-poster.webp")) else ""
-        media = (f'<div class="ph dark is-video" data-slot="{c}" data-label="히어로 영상"><video src="video/{c}.mp4"{poster} muted autoplay loop playsinline preload="auto" aria-hidden="true"></video></div>')
+        media = f'<div class="ph dark is-video" data-slot="{c}" data-label="히어로 영상"><video src="video/{c}.mp4"{poster} muted autoplay loop playsinline preload="auto" aria-hidden="true"></video></div>'
     else:
-        media = (f'<div class="ph dark{" is-video" if vid else ""}" data-slot="{c}" data-label="히어로 {kind} (PC·모바일 2벌, 제작 전)"></div>')
-    return (f'<div class="hero-slide{" on" if i == 0 else ""}" data-kind="{kind}" role="group" aria-roledescription="slide" aria-label="{i+1} / {len(HERO)}">'
-            f'<a class="hero-link" href="{href}">{media}'
-            f'<div class="hero-copy"><div class="inner"><strong>{h}</strong><p>{p}</p></div></div></a></div>')
-hero = "".join(hero_slide(i, *x) for i, x in enumerate(HERO))
+        media = f'<div class="ph dark is-video" data-slot="{c}" data-label="히어로 영상 (제작 전)"></div>'
+    lay = d["layout"]; extra = ""
+    if lay == "vision":
+        kws = d["cues"]; longest = max(kws, key=lambda k: len(k[2]))[2]
+        words = "".join(f'<span class="kw" data-t0="{a}" data-t1="{b}">{w}</span>' for a, b, w in kws)
+        e0, e1 = d["end"]
+        extra = (f'<div class="hero-vision" aria-hidden="true"><div class="vline"><b>OUR VISION</b><i class="dash"></i>'
+                 f'<span class="kws"><span class="sizer">{longest}</span>{words}</span></div>'
+                 f'<div class="vend kw" data-t0="{e0}" data-t1="{e1}"><b>새봄대학교</b><small>SAEBOM UNIVERSITY</small></div></div>')
+        label = "OUR VISION: " + ", ".join(k[2] for k in kws)
+    else:
+        label = d["title"]
+        if d.get("big"):
+            extra = '<div class="hero-big" aria-hidden="true">' + "".join(
+                f'<p class="kw big-{pos}" data-t0="{a}" data-t1="{b}">{h}</p>' for a, b, pos, h in d["big"]) + "</div>"
+        extra += f'<div class="hero-copy"><div class="inner"><strong>{d["title"]}</strong><p>{d["sub"]}</p></div></div>'
+    ln = f' data-len="{d["len"]}"' if d.get("len") else ""
+    return (f'<div class="hero-slide{" on" if i == 0 else ""}" data-layout="{lay}"{ln} role="group" aria-roledescription="slide" aria-label="{i+1} / {len(HERO)}">'
+            f'<a class="hero-link" href="{d["href"]}" aria-label="{label}">{media}{extra}</a></div>')
+hero = "".join(hero_slide(i, x) for i, x in enumerate(HERO))
 
 FOCUS = [("FC-01", "NOTICE", "2027학년도 신입생 모집 안내"), ("FC-02", "CAMPUS", "새봄 캠퍼스 정기 견학 신청"), ("FC-03", "GROUP", "온마루 그룹과 함께하는 새봄"),
          ("FC-04", "RESEARCH", "새봄 리서치 매거진 겨울호"), ("FC-05", "EVENT", "2026 새봄 겨울 음악회")]
