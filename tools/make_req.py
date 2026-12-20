@@ -3,7 +3,7 @@
 import re, os, csv, io, zipfile, datetime, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = datetime.date.today().strftime("%Y%m%d")
-NAME = f"SAEBOM-UNIV_사진영상요청_누적_{TODAY}"
+NAME = f"SAEBOM-UNIV_사진요청_전체_v2_{TODAY}"
 URL = "https://saebom-university.pages.dev/"
 R = {"16:9": "1920×1080", "21:9": "2520×1080", "16:10": "1600×1000", "4:3": "1600×1200", "3:2": "1800×1200", "4:5": "1200×1500", "1:1": "1200×1200", "3:4": "1200×1600"}
 
@@ -12,6 +12,43 @@ PRE = ("Photorealistic editorial photograph of a modern Korean university campus
        "shot on a full-frame camera, 35mm lens, soft depth of field, no text, no logos")
 NEG = ("text, letters, signage words, logo, emblem, watermark, real university names, Yonsei, Seoul National University, "
        "crowd faces close-up, distorted hands, extra fingers, cartoon, illustration, 3d render, oversaturated, harsh flash, night club lighting")
+
+STYLE = ("soft natural daylight, gentle teal-green color grade with warm skin tones, the same look as the Saebom University hero films, "
+         "high detail, realistic textures")
+CHAR = ("any students wear the Saebom varsity jacket: dark green body, cream sleeves, a large cream letter S on the chest, "
+        "a small round sprout patch on the sleeve, the S is the only lettering allowed, same jacket as in the reference stills")
+ILLU_PRE = "Clean flat vector illustration, minimal, mint (#8FCFCB, #2B7470) and soft gray palette, white background"
+NEG_ILLU = ("text, letters, labels, logo, watermark, real place names, photorealistic, 3d render, gradients, clutter")
+PEOPLE = re.compile(r"student|graduat|ambassador|people|group|visitor|teen|young (?:man|woman|adults)|friends|class|crowd|team|volunteer", re.I)
+SAFE = {"CD": "아래 1/3에 흰 글자가 올라가요. 아래쪽은 어둡고 단순하게, 주인공은 가운데 위쪽에.",
+        "HS": "가운데 가로 띠 전체에 흰 연표 글자가 올라가고 사진 위에 어두운 막이 덮여요. 화면 전체를 차분하게.",
+        "NB": "화면 전체에 숫자 8칸이 올라가고 어두운 막이 덮여요. 밝은 점이나 복잡한 무늬가 없게.",
+        "SV": "높이가 낮게 잘려 가운데 띠만 보여요. 가운데 띠에 흰 페이지 제목이 올라가요.",
+        "PU": "위쪽 1/3을 하늘 같은 여백으로 비워 주세요. 나중에 사이트에서 글자를 올려요.",
+        "FC": "글자는 사진 아래 카드에 따로 들어가요. 사진에는 글자 자리가 필요 없어요.",
+        "CL": "글자는 사진 밖에 들어가요.", "NW": "글자는 사진 밖에 들어가요.", "SN": "글자는 사진 밖에 들어가요."}
+def safe_of(c, note):
+    k = c.split("-")[0]
+    if k in SAFE: return SAFE[k]
+    if "여백" in note or "글자" in note: return note
+    return "글자는 사진 밖(본문)에 들어가요. 사진 안에 글자 자리가 필요 없어요."
+def full_prompt(c, ratio, prompt):
+    en = prompt
+    if "illustrat" in en.lower() or "map" in en.lower() and "flat" in en.lower():
+        body = en.replace(PRE + ", ", "")
+        return ILLU_PRE + ", " + body + f", {ratio} composition", NEG_ILLU
+    if en.startswith(PRE + ", professional portrait") or "portrait" in en.lower():
+        body = en.replace(PRE + ", ", "")
+        return ("Photorealistic professional portrait photograph, " + body + ", soft studio key light, 85mm lens, "
+                f"natural skin texture, {ratio} composition, no text"), NEG
+    s = en + ", " + STYLE
+    if PEOPLE.search(en): s += ", " + CHAR
+    k = c.split("-")[0]
+    if k == "CD": s += ", keep the lower third dark and simple for overlaid text"
+    elif k in ("HS", "NB"): s += ", low-contrast calm composition without bright spots, suitable for a dark overlay with text"
+    elif k == "SV": s += ", important content in the horizontal middle band, calm edges"
+    elif k == "PU": s += ", generous empty sky in the top third"
+    return s + f", {ratio} composition", NEG
 
 PAGE_NAME = {}
 F_VID, F_MAIN, F_STORY, F_NEWS, F_ETC = "1_히어로_영상", "2_메인_큰사진", "3_칼럼_썸네일", "4_새봄소식_썸네일", "5_SNS_팝업_서브"
@@ -109,28 +146,30 @@ groups = collections.OrderedDict((fo, [c for c in codes if D[c][0] == fo]) for f
 def item(c):
     fo, title, ratio, scene, must, avoid, prompt, note = D[c]
     vid = fo == F_VID
+    prompt, neg = full_prompt(c, ratio, prompt)
     out = f"""### {c} · {title}
 
 | 항목 | 내용 |
 |---|---|
 | 파일 이름 | `{c}.{'mp4' if vid else 'png'}` {'(mp4 · H.264)' if vid else '(또는 jpg · webp)'} |
 | 비율 · 권장 크기 | {ratio} · {R[ratio]} |
-| 쓰이는 곳 | {PAGE_NAME.get(c, empty[c].replace('.html', '') + ' 페이지')} ({URL}{empty[c]}) |
+| 쓰이는 곳 | {PAGE_NAME.get(c, {'index.html': '홈 메인', 'sub.html': '모든 서브 페이지 상단', 'sitemap.html': '사이트맵'}.get(empty[c], empty[c]))} ({URL}{empty[c]}) |
 
 - **장면**: {scene}
 - **꼭 넣을 것**: {must}
 - **피할 것**: {avoid}
-- **프롬프트(영문)**:
+- **글자 자리**: {safe_of(c, note)}
+- **기준 이미지 프롬프트(영문)**:
 ```
 {prompt}
 ```
-- **부정 프롬프트**: `{NEG}`
+- **부정 프롬프트**: `{neg}`
 """
     if note: out += f"- **메모**: {note}\n"
     return out + "\n---\n\n"
 
 def csv_text(rows):
-    b = io.StringIO(); w = csv.writer(b); w.writerow(["코드", "파일명", "제목", "비율", "권장 크기", "페이지", "메모"]); w.writerows(rows)
+    b = io.StringIO(); w = csv.writer(b); w.writerow(["코드", "파일명", "제목", "비율", "권장 크기", "페이지", "글자 자리", "메모"]); w.writerows(rows)
     return "\ufeff" + b.getvalue()
 
 COMMON = f"""# 공통 설정 (모든 사진·영상에 적용)
@@ -144,7 +183,18 @@ COMMON = f"""# 공통 설정 (모든 사진·영상에 적용)
 - 깨끗한 현대식 캠퍼스 + 일부 오래된 벽돌 건물. 실존 대학(연세대 등) 건물과 똑같아 보이지 않게.
 - 사람은 작게, 뒷모습·옆모습·손 위주. 얼굴 정면 클로즈업은 피해요.
 - 간판·현수막·화면 글자는 읽히지 않게. 실존 로고·학교 이름은 넣지 않아요.
-- 큰 글자가 올라가는 자리(히어로, 카드, 배경)는 메모에 적어 두었어요. 그쪽은 단순하게.
+- 큰 글자가 올라가는 자리(카드, 큰 배경, 팝업)는 각 항목의 **글자 자리**에 적어 두었어요. 그쪽은 단순하게.
+- 사람이 나오면 `0_참고/인물과의상.md`와 히어로 영상 장면을 보고 같은 학교처럼 맞춰 주세요. 학생은 짙은 초록 몸판에 크림 소매, 가슴에 큰 S가 있는 바시티 재킷이에요.
+- 안내도·약도(AB-32, AB-34)만 사진이 아니라 평면 일러스트예요.
+
+## 공통 꼬리 프롬프트 (각 항목 프롬프트 끝에 이미 붙어 있어요)
+```
+{STYLE}
+```
+사람이 나오는 장면에는 이것도 붙어 있어요. 재킷의 S가 지워지면 부정 프롬프트에서 `letters`만 빼고 다시 뽑아 주세요.
+```
+{CHAR}
+```
 
 ## 공통 프롬프트 접두어
 ```
@@ -159,9 +209,8 @@ COMMON = f"""# 공통 설정 (모든 사진·영상에 적용)
 ## 파일 규칙
 | 항목 | 기준 |
 |---|---|
-| 파일 이름 | **코드 그대로** (예: `FC-01.png`, `UV-01.mp4`) |
+| 파일 이름 | **코드 그대로** (예: `FC-01.png`, `AB-01.png`) |
 | 사진 | png · jpg · webp, 각 항목의 권장 크기 이상 |
-| 영상 | mp4(H.264), 1920×1080 이상, 10~15초, 무음, 처음과 끝이 이어지는 루프 |
 
 ## 보내실 때
 1. 코드 이름으로 저장해 채팅에 올려 주세요. 일부만 먼저 줘도 돼요.
@@ -170,28 +219,63 @@ COMMON = f"""# 공통 설정 (모든 사진·영상에 적용)
 """
 DESC = {F_VID: "히어로 영상 3편 (무음 루프)", F_MAIN: "포커스 5 · 카드 3 · 큰 배경 3 (발자취·숫자·서브 상단)", F_STORY: "새봄의 시선 교수 칼럼 썸네일 8", F_NEWS: "새봄소식 탭 3개 × 5장", F_ETC: "SNS 피드 6 · 팝업 1", **{f: "서브 페이지 본문 사진 (페이지별)" for f in F_SUBS}}
 nv = len(groups[F_VID]); ni = len(codes) - nv
-readme = f"""# 새봄대학교 사진·영상 요청 (누적 {TODAY})
+CHARS = """# 반복 등장 인물 (같은 사람으로 맞춰 주세요)
+실존 인물과 닮지 않게, 이름 없이 A~D로 불러요. 히어로 영상 장면(`HV-*.jpg`)에 실제로 나온 모습이 기준이에요.
 
-사이트에서 비어 있는 자리를 모두 모았어요. **사진 {ni}장 + 영상 {nv}편**이에요.
+- **학생 A** (여, 20대 초): 어깨 길이 흑발 단발, 크림 니트 + 바시티 재킷.
+- **학생 B** (남, 20대 초): 짧은 흑발, 흰 셔츠 + 바시티 재킷.
+- **학생 C** (여, 20대 초): 긴 머리를 낮게 묶음, 간호대 민트 스크럽 + 흰 가운.
+- **학생 D** (남, 국제학생): 곱슬머리, 바시티 재킷.
+- **바시티 재킷**: 짙은 초록 몸판 + 크림 소매, 가슴에 큰 크림색 S, 소매에 작은 동그란 새싹 배지. S 말고 다른 글자는 넣지 않아요.
+- **졸업 가운**: 짙은 초록, 민트 후드.
+- 총장(AB-01~03)과 이사장(AB-14)은 서로 다른 사람이고, 각 항목 설명을 따라 주세요.
+"""
+FILLED = """# 이미 채운 자리 (다시 만들지 않아도 돼요)
+
+| 코드 | 자리 | 상태 |
+|---|---|---|
+| HV-01 | 히어로 1 · 새봄대학교 홍보영상 | PC 가로 영상 + 모바일 세로 영상 + 포스터, 사이트에 들어감 |
+| HV-02 | 히어로 2 · OUR VISION | 가로 영상 46초 + 포스터, 사이트에 들어감 (모바일은 가운데를 잘라 씀) |
+| HV-03 | 히어로 3 · 온마루 학교법인 출범 | 가로 영상 10초 + 포스터, 사이트에 들어감 |
+| HV-04 | 히어로 4 · 7개 단과대학 | 가로 영상 10초 + 포스터, 사이트에 들어감 |
+| HV-05 | 히어로 5 · SB 서포터즈 | 가로 영상 15초 + 포스터, 사이트에 들어감 |
+| 로고 | 머리말·하단·사이트맵 | 새봄 마크 SVG(가로형·심볼, 컬러·흰색·검정). 아직 임시본이에요 |
+
+이 목록에 없는 사진 자리는 모두 비어 있고, 이번 zip에 다 들어 있어요.
+"""
+REF_DOC = """# 참고 자료
+
+- `HV-01~05_*.jpg` — 사이트에 들어간 히어로 영상에서 뽑은 장면이에요. 숫자는 영상 속 초예요. 사람·재킷·빛·색감을 이 장면들과 맞춰 주세요.
+- `HV-01-MO_6s.jpg` — HV-01 모바일 세로 영상 장면이에요.
+- `인물과의상.md` — 여러 사진에 반복해 나오는 학생 A~D와 재킷·졸업 가운 설명이에요.
+- `brand_colors.png` — 새봄 키 컬러 4가지예요. 사진을 민트로 물들이지 말고 소품·의자·유리 반사에 살짝만 보이게 해 주세요.
+- `logo/` — 새봄 마크 SVG예요. 사진 안에는 넣지 않아요. 색과 모양을 참고만 해 주세요.
+"""
+nv = len(groups[F_VID]); ni = len(codes) - nv
+readme = f"""# 새봄대학교 사진 요청 · 전체 v2 ({TODAY})
+
+사이트 전체(홈 + 서브 페이지 104쪽)에서 아직 비어 있는 사진 자리를 모두 모았어요. **사진 {ni}장**이에요.
+이 zip이 전에 드린 `SAEBOM-UNIV_사진영상요청_누적_20261220.zip`을 대신해요.
+이미 채운 자리(히어로 영상 5편, 로고)는 `채워진_자리.md`에 따로 적었어요.
 
 | 폴더 | 개수 | 내용 |
 |---|---|---|
 """ + "".join(f"| {fo} | {len(cs)} | {DESC[fo]} |\n" for fo, cs in groups.items() if cs) + """
 ## 들어 있는 것
-- `공통설정.md` — 톤, 금지 사항, 접두어·부정 프롬프트, 파일 규칙
-- `요청목록_전체.csv` — 전체 목록 (엑셀로 열어 체크하며 쓰기)
-- 각 폴더의 `프롬프트.md` / `요청목록.csv`
-
-히어로 슬라이드(HV-01~05)는 따로 만든 히어로 요청 zip에 있어요.
+- `공통설정.md` — 톤, 금지 사항, 공통 접두어·꼬리·부정 프롬프트, 파일 규칙
+- `채워진_자리.md` — 이미 들어간 것 (다시 만들지 않아도 돼요)
+- `요청목록_전체.csv` — 전체 목록 (코드, 페이지, 비율, 크기, 글자 자리). 엑셀로 열어 체크하며 쓰기
+- `0_참고/` — 히어로 영상 장면, 인물과 의상, 브랜드 색, 로고
+- 각 폴더의 `프롬프트.md` — 자리마다 장면, 꼭 넣을 것, 피할 것, 글자 자리, 기준 이미지 프롬프트, 부정 프롬프트
 
 ## 우선순위 추천
-1. `CD-01~03` · `HS-00` · `SV-00` — 홈과 모든 서브 페이지 상단 인상을 정하는 것들
+1. `SV-00` · `CD-01~03` · `HS-00` · `NB-00` — 홈과 모든 서브 페이지 상단 인상을 정하는 것들
 2. `AB-01`(총장) · `AB-14`(이사장) · `AB-28`(캠퍼스 전경) · `AB-32`·`AB-34`(안내도·약도 일러스트) — 새봄소개의 얼굴
 3. `FC-01~05` · `NW-01 · NW-06 · NW-11` (탭 큰 카드)
 4. 나머지 서브 페이지 사진 (폴더 6~11)
 
-## 서브 페이지 사진 넣는 법
-서브 페이지 본문은 `pages/열쇠.html` 조각이에요. 사진을 보내 주시면 제가 `images/코드.webp`로 바꿔 해당 자리에 넣어요.
+## 보내실 때
+코드 이름 그대로 저장해 채팅에 올려 주세요. 일부만 먼저 보내셔도 돼요. 제가 크기를 맞춰 WebP로 바꾸고 해당 자리에 넣을게요. 받은 것은 다음 zip에서 자동으로 빠져요.
 """
 os.makedirs("/home/claude/pack", exist_ok=True)
 zp = f"/home/claude/pack/{NAME}.zip"
@@ -200,9 +284,16 @@ with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr(f"{NAME}/README.md", readme); z.writestr(f"{NAME}/공통설정.md", COMMON)
     for fo, cs in groups.items():
         if not cs: continue
-        rows = [[c, c + (".mp4" if fo == F_VID else ".png"), D[c][1], D[c][2], R[D[c][2]], PAGE_NAME.get(c, empty[c]), D[c][7]] for c in cs]
+        rows = [[c, c + (".mp4" if fo == F_VID else ".png"), D[c][1], D[c][2], R[D[c][2]], PAGE_NAME.get(c, empty[c]), safe_of(c, D[c][7]), D[c][7]] for c in cs]
         rows_all += rows
         z.writestr(f"{NAME}/{fo}/프롬프트.md", f"# {fo}\n\n{len(cs)}개. 공통 설정은 `../공통설정.md` 를 먼저 봐 주세요.\n\n" + "".join(item(c) for c in cs))
         z.writestr(f"{NAME}/{fo}/요청목록.csv", csv_text(rows))
     z.writestr(f"{NAME}/요청목록_전체.csv", csv_text(rows_all))
+    z.writestr(f"{NAME}/채워진_자리.md", FILLED)
+    z.writestr(f"{NAME}/0_참고/README.md", REF_DOC)
+    RP = "/home/claude/refpack"
+    for fn in sorted(os.listdir(RP)): z.write(os.path.join(RP, fn), f"{NAME}/0_참고/{fn}")
+    z.writestr(f"{NAME}/0_참고/인물과의상.md", CHARS)
+    BR = os.path.join(ROOT, "images", "brand")
+    for fn in sorted(os.listdir(BR)): z.write(os.path.join(BR, fn), f"{NAME}/0_참고/logo/{fn}")
 print(zp, "사진", ni, "영상", nv)
