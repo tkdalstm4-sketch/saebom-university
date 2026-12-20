@@ -1,0 +1,312 @@
+# 새봄대학교 페이지 만들기. 실행: python3 tools/build.py
+# 머리(헤더)·꼬리(푸터)·퀵메뉴는 여기 한 곳에서 고치면 세 페이지에 모두 들어가요.
+import os, json
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HOSPITAL = "https://saebom-hospital.pages.dev/"
+
+I = {
+ "search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+ "menu": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+ "close": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ "pop": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16"/></svg>',
+ "prev": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg>',
+ "next": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>',
+ "pause": '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>',
+ "play": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>',
+}
+LOGO = '<span class="logo-ph"><i></i><span>새봄대학교<small>SAEBOM UNIVERSITY</small></span></span>'
+
+def head(title, css):
+    links = "".join(f'<link rel="stylesheet" href="css/{c}.css">' for c in css)
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="세종의 새봄대학교 — 온마루 그룹 학교법인이 운영하는 가상의 대학 사이트 뼈대입니다.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
+{links}
+</head>
+<body>
+"""
+
+HEADER = f"""<div class="skip"><a href="#main">본문 바로가기</a><a href="#gnb">메뉴 바로가기</a><a href="#footer">하단 바로가기</a></div>
+<div class="util"><div class="inner">
+  <div class="lang"><a href="index.html" aria-current="true">KOR</a><a href="#">ENG</a><a href="#">中文</a></div>
+  <ul><li><a href="{HOSPITAL}">새봄대학교병원</a></li><li><a href="#">총동문회</a></li><li><a href="#">발전기금</a></li><li><a href="#">ENG</a></li><li><a href="#">로그인</a></li></ul>
+</div></div>
+<header class="hd">
+  <div class="inner hd-bar">
+    <h1 class="logo"><a href="index.html" aria-label="새봄대학교 홈">{LOGO}</a></h1>
+    <nav class="gnb-wrap" id="gnb" aria-label="주 메뉴"><ul class="gnb" data-gnb></ul></nav>
+    <div class="hd-tools">
+      <button type="button" class="ic-btn" data-popup-open aria-label="팝업존 열기">{I['pop']}</button>
+      <button type="button" class="ic-btn" data-open-search aria-label="통합검색 열기" aria-expanded="false">{I['search']}</button>
+      <button type="button" class="menu-btn" data-open-all aria-expanded="false">{I['menu']}MENU</button>
+      <button type="button" class="ic-btn mob-btn" data-open-mob aria-label="메뉴 열기" aria-expanded="false">{I['menu']}</button>
+    </div>
+  </div>
+  <div class="mega"><div class="inner"><div class="mega-cols" data-mega></div></div></div>
+</header>
+<div class="search-layer" role="dialog" aria-label="통합검색">
+  <button type="button" class="layer-close" data-open-search aria-label="검색 닫기">{I['close']}</button>
+  <div class="inner">
+    <form role="search" onsubmit="return false"><input type="search" placeholder="검색어를 입력해 주세요" aria-label="통합검색"><button type="submit" class="ic-btn" aria-label="검색">{I['search']}</button></form>
+    <div class="kw"><a href="#">학사일정</a><a href="#">장학금</a><a href="#">증명서 발급</a><a href="#">수강신청</a><a href="#">셔틀버스</a><a href="#">새봄대학교병원</a></div>
+  </div>
+</div>
+<div class="allmenu" role="dialog" aria-label="전체 메뉴">
+  <div class="inner allmenu-hd"><a href="index.html">{LOGO}</a><button type="button" class="layer-close" data-open-all aria-label="전체 메뉴 닫기">{I['close']}</button></div>
+  <div class="inner"><div class="fullmenu" data-fullmenu></div></div>
+</div>
+<div class="mobmenu" role="dialog" aria-label="모바일 메뉴">
+  <div class="dim" data-open-mob></div>
+  <div class="drawer">
+    <div class="drawer-hd">{LOGO}<button type="button" class="layer-close" data-open-mob aria-label="메뉴 닫기">{I['close']}</button></div>
+    <div class="drawer-util"><a href="#">로그인</a><a href="{HOSPITAL}">새봄대학교병원</a><a href="#">총동문회</a><a href="#">발전기금</a><a href="#">ENG</a></div>
+    <ul data-mobmenu></ul>
+  </div>
+</div>
+"""
+
+def qk(items): return "<ul>" + "".join(f'<li><a href="#"><i></i>{t}</a></li>' for t in items) + "</ul>"
+FOOTER = f"""<div class="quick" data-quick>
+  <div class="qk-box" role="dialog" aria-label="퀵 서비스">
+    <div class="qk-tabs"><button type="button" class="qk-tab" aria-selected="true">새봄인</button><button type="button" class="qk-tab" aria-selected="false">예비 새봄인</button><button type="button" class="qk-tab" aria-selected="false">일반인</button></div>
+    <div class="qk-panel">{qk(["증명서 발급","장학금","학사일정","학사행정","온라인 도우미"])}</div>
+    <div class="qk-panel" hidden>{qk(["브로슈어","학부 입학안내","대학원 입학안내","캠퍼스 가이드","견학 신청"])}</div>
+    <div class="qk-panel" hidden>{qk(["채용공고","교내 전화번호","대관 예약","오시는 길"])}</div>
+  </div>
+  <button type="button" class="qk-btn">QUICK<br>MENU</button>
+</div>
+<button type="button" class="top-btn" data-top>TOP</button>
+<footer class="ft" id="footer">
+  <div class="ft-links"><div class="inner">
+    <ul><li><a href="#">채용공고</a></li><li><a href="#">입찰공고</a></li><li><a href="#" class="em">개인정보처리방침</a></li><li><a href="#">대학정보공시</a></li><li><a href="#">정보공개</a></li><li><a href="#">법적고지</a></li><li><a href="sitemap.html">사이트맵</a></li></ul>
+    <div class="family" data-family><button type="button">관련 사이트</button>
+      <ul><li><a href="#">학교법인 (이름 미정)</a></li><li><a href="{HOSPITAL}">새봄대학교병원</a></li><li><a href="#">온마루 의료재단</a></li><li><a href="#">온마루 그룹</a></li><li><a href="#">새봄대학교 총동문회</a></li><li><a href="#">새봄 동문회관</a></li></ul>
+    </div>
+  </div></div>
+  <div class="ft-body"><div class="inner">
+    <div>
+      {LOGO}
+      <address>세종특별자치시 새봄대학로 (상세 주소 미정)<br>
+      <span class="tel"><b>대표전화</b>000-0000-0000</span> &nbsp; <span class="tel"><b>새봄대학교병원</b>000-0000-0001</span></address>
+      <p class="copy">© SAEBOM UNIVERSITY. 이 사이트는 가상의 대학을 소개하는 창작물이에요. 온마루 그룹 학교법인 운영.</p>
+    </div>
+    <div class="sns" aria-label="소셜미디어"><a href="#" aria-label="유튜브">YT</a><a href="#" aria-label="인스타그램">IG</a><a href="#" aria-label="페이스북">FB</a><a href="#" aria-label="블로그">BL</a><a href="#" aria-label="링크드인">IN</a></div>
+  </div></div>
+</footer>
+<script>window.ICON={json.dumps({k: I[k] for k in ("pause", "play")})};</script>
+<script src="js/menu.js"></script>
+"""
+
+def page(name, title, css, body, js=()):
+    out = head(title, css) + HEADER + body + FOOTER + "".join(f'<script src="js/{j}.js"></script>\n' for j in js) + "</body>\n</html>\n"
+    open(os.path.join(ROOT, name), "w", encoding="utf-8").write(out)
+    print("✓", name)
+
+def ph(code, label, cls=""):
+    return f'<div class="ph{(" " + cls) if cls else ""}" data-slot="{code}" data-label="{label}"></div>'
+
+# ---------------- 홈 ----------------
+HERO = [("UV-01", "SAEBOM UNIVERSITY", "다시 오는 봄처럼,<br>새로 시작하는 배움", "세종에서 함께 자라는 대학, 새봄대학교 (임시 문구)"),
+        ("UV-02", "CAMPUS LIFE", "하루의 모든 순간이<br>배움이 되는 캠퍼스", "강의실부터 도서관, 잔디밭까지 (임시 문구)"),
+        ("UV-03", "RESEARCH", "아이와 가족의 내일을<br>연구합니다", "새봄대학교병원과 함께하는 연구 (임시 문구)")]
+hero = "".join(f'<div class="hero-slide{" on" if i == 0 else ""}">{ph(c, "히어로 영상", "is-video dark")}<div class="hero-copy"><div class="inner"><small>{s}</small><h2>{h}</h2><p>{p}</p></div></div></div>' for i, (c, s, h, p) in enumerate(HERO))
+
+FOCUS = [("FC-01", "NOTICE", "2027학년도 신입생 모집 안내"), ("FC-02", "CAMPUS", "새봄 캠퍼스 정기 견학 신청"), ("FC-03", "GROUP", "온마루 그룹과 함께하는 새봄"),
+         ("FC-04", "RESEARCH", "새봄 리서치 매거진 겨울호"), ("FC-05", "EVENT", "2026 새봄 겨울 음악회")]
+focus = "".join(f'<a class="focus-card" href="#">{ph(c, "포커스")}<span class="tag">{t}</span><h3>{h}</h3></a>' for c, t, h in FOCUS)
+
+TRIO = [("CD-01", "History", "새봄이 걸어온 길", "브로슈어 보기"), ("CD-02", "Research", "아이와 가족을 위한 연구", "연구 보기"), ("CD-03", "Giving to", "새봄의 내일에 함께해 주세요", "발전기금 안내")]
+trio = "".join(f'<a class="trio-card" href="#">{ph(c, en, "dark")}<div><span class="en">{en}</span><p>{p}</p><span class="more">{m} →</span></div></a>' for c, en, p, m in TRIO)
+
+TL = [("19??", "새봄대학교 개교 (연도 미정)"), ("20??", "대학원 설치"), ("2012", "새봄대학교병원 개원 · 세종"), ("20??", "○○대학 신설"), ("2026", "온마루 그룹 합류 · 학교법인 출범"), ("2027", "다음 봄 (예정)")]
+tl = "".join(f'<div class="tl-item"><b>{y}</b><p>{t}</p></div>' for y, t in TL)
+
+COLS = [("CL-%02d" % (i + 1), t, w) for i, (t, w) in enumerate([
+  ("아이의 놀이가 곧 공부가 되는 이유", "유아교육과 ○○○ 교수"), ("AI 시대, 질문하는 힘을 기르는 법", "컴퓨터공학과 ○○○ 교수"),
+  ("겨울철 아이 면역, 무엇을 챙길까", "의과대학 ○○○ 교수"), ("작은 도시 세종이 배우는 법", "행정학과 ○○○ 교수"),
+  ("마음의 이름을 불러 주는 연습", "심리학과 ○○○ 교수"), ("돌봄 노동의 가치를 다시 계산하다", "사회복지학과 ○○○ 교수"),
+  ("한 장의 그림책이 바꾸는 하루", "아동학과 ○○○ 교수"), ("간호, 기술과 마음 사이", "간호대학 ○○○ 교수")])]
+cols = "".join(f'<a class="col-card" href="#">{ph(c, "칼럼 썸네일")}<div><h3>{t}</h3><p>{w}</p></div></a>' for c, t, w in COLS)
+
+NEWS = [("새봄은 지금", [("행사", "2026 새봄 겨울 음악회, 세종 시민과 함께"), ("수상", "새봄 학생팀, 전국 대학생 창업경진대회 대상"), ("소식", "새봄대학교, 온마루 그룹 학교법인 출범"), ("소식", "겨울방학 중 도서관 운영 시간 안내"), ("행사", "2학기 종강 나눔장터 열려")]),
+        ("연구프론티어", [("연구", "소아 수면과 학습의 관계, 5년 추적 연구 발표"), ("연구", "새봄대학교병원 공동연구팀, 소아 희귀질환 진단법 개발"), ("연구", "유아 언어발달 데이터셋 공개"), ("산학", "세종 지역 기업과 돌봄 로봇 공동 개발"), ("연구", "새봄 리서치 매거진 겨울호 발간")]),
+        ("새봄 사람들", [("인물", "교생 실습에서 배운 것 — 유아교육과 4학년"), ("인물", "세종에서 꿈을 키우는 유학생 이야기"), ("인물", "30년 교정을 지킨 시설관리팀 선생님"), ("인물", "새봄 홍보대사 '봄길' 12기 인터뷰"), ("인물", "간호대학 졸업생, 새봄대학교병원으로")])]
+NC = 0
+def news_panel(i, items):
+    global NC
+    cards = ""
+    for j, (cat, t) in enumerate(items):
+        NC += 1
+        cards += f'<a class="news-card" href="#">{ph("NW-%02d" % NC, "소식 썸네일")}<span class="cat">{cat}</span><h3>{t}</h3><time>2026.12.{20 - j * 3:02d}</time></a>'
+    return f'<div class="news-panel" data-panel="news"{" hidden" if i else ""}><div class="news-grid">{cards}</div><div class="foot"><a class="more" href="#">View More →</a></div></div>'
+news_tabs = "".join(f'<button type="button" class="tab" role="tab" aria-selected="{"true" if i == 0 else "false"}">{n}</button>' for i, (n, _) in enumerate(NEWS))
+news = "".join(news_panel(i, it) for i, (_, it) in enumerate(NEWS))
+
+NOTICE = [("학사", "2027학년도 1학기 휴학·복학 신청 안내", "2026.12.18"), ("장학", "2027학년도 1학기 교내 장학금 신청 안내", "2026.12.16"),
+          ("일반", "겨울방학 중 셔틀버스 운행 시간 변경", "2026.12.15"), ("채용", "2027년 상반기 직원(일반직) 채용 공고", "2026.12.12"),
+          ("학사", "2학기 성적 이의신청 기간 안내", "2026.12.10"), ("일반", "캠퍼스 정기 견학 1월 일정 안내", "2026.12.08")]
+notice = "".join(f'<li><a href="#"><span class="badge">{b}</span><span class="t">{t}</span><time>{d}</time></a></li>' for b, t, d in NOTICE)
+
+SVC = ["포털", "도서관", "LMS", "웹메일", "증명서", "학사일정", "셔틀버스", "오늘의 식단", "대관 예약", "교내 전화번호"]
+svc = "".join(f'<a href="#"><i>ICON</i>{s}</a>' for s in SVC)
+
+NUMS = [("단과대학", "○○", "개"), ("학과·전공", "○○", "개"), ("재학생", "○,○○○", "명"), ("전임교원", "○○○", "명"), ("새봄대학교병원 병상", "약 300", "병상"), ("국제 협력 대학", "○○", "곳"), ("연구소", "○○", "곳"), ("개교", "19??", "년")]
+nums = "".join(f'<div><small>{a}</small><b>{b}<em>{c}</em></b></div>' for a, b, c in NUMS)
+
+FEED = ["첫눈 내린 본관 앞", "도서관 열람실의 밤", "겨울 음악회 리허설", "새봄 잔디광장", "학생식당 오늘의 메뉴", "졸업 사진 촬영 날"]
+feed = "".join(f'<a class="feed-card" href="#">{ph("SN-%02d" % (i + 1), "SNS")}<p>{t}</p></a>' for i, t in enumerate(FEED))
+
+def ctrl(): return f'<div class="ctrl"><button type="button" data-dir="-1" aria-label="이전">{I["prev"]}</button><button type="button" data-dir="1" aria-label="다음">{I["next"]}</button></div>'
+
+INDEX = f"""<main id="main">
+<!-- 1. 비주얼(히어로) — 영상 배경 슬라이드 -->
+<section class="hero" aria-label="메인 비주얼">
+  {hero}
+  <div class="hero-ctrl"><div class="inner">
+    <span class="num"><b>01</b> / {len(HERO):02d}</span><span class="bar"><i></i></span>
+    <button type="button" data-prev aria-label="이전">{I['prev']}</button>
+    <button type="button" data-play aria-label="정지">{I['pause']}</button>
+    <button type="button" data-next aria-label="다음">{I['next']}</button>
+    <button type="button" class="snd" data-sound aria-pressed="false">SOUND OFF</button>
+  </div></div>
+</section>
+
+<!-- 2. 새봄 포커스 -->
+<section class="sec focus" data-rail><div class="inner">
+  <div class="sec-hd"><div><span class="eyebrow">Saebom Focus</span><h2>새봄 포커스</h2></div>{ctrl()}</div>
+  <div class="rail">{focus}</div>
+</div></section>
+
+<!-- 3. 새봄다움 소개 -->
+<section class="intro"><div class="inner">
+  <small>WHO WE ARE</small>
+  <h2>미래를 여는 새봄다움</h2>
+  <p>새봄대학교는 '다시 오는 봄'처럼 누구에게나 새로 시작할 수 있는 배움을 엽니다. 사람을 아끼는 마음으로 가르치고, 지역과 함께 연구하며, 다음 세대의 하루를 더 기분 좋게 만드는 대학이 되겠습니다.</p>
+  <p class="tmp" style="margin-top:14px">※ 임시 문구 — 건학이념·비전이 정해지면 바꿔요</p>
+</div></section>
+
+<!-- 4. History · Research · Giving -->
+<section class="trio"><div class="inner"><div class="trio-grid">{trio}</div></div></section>
+
+<!-- 5. 새봄의 발자취 (연표) -->
+<section class="history" data-rail>
+  {ph("HS-00", "발자취 배경", "dark")}
+  <div class="inner">
+    <div class="sec-hd"><div><span class="eyebrow">Our History</span><h2>새봄의 발자취</h2></div><div style="display:flex;gap:20px;align-items:center">{ctrl()}<a class="more" href="#">새봄의 발자취 →</a></div></div>
+    <div class="rail tl">{tl}</div>
+  </div>
+</section>
+
+<!-- 6. 지속가능성 · 품질 -->
+<section class="sec sustain"><div class="inner"><div class="grid">
+  <h2>지속 가능한 대학,<br>믿을 수 있는 교육</h2>
+  <div>
+    <p>새봄대학교는 안전 · 투명함 · 배려라는 온마루 그룹의 공통 가치를 대학 운영의 기준으로 삼습니다. 교육의 질을 꾸준히 점검하고, 그 결과를 구성원과 지역에 투명하게 공개합니다.</p>
+    <p>캠퍼스의 에너지와 자원을 아끼고, 지역 사회와 함께 나누는 활동을 이어 갑니다.</p>
+    <div class="chips"><span>교육 품질 인증</span><span>대학정보공시</span><span>탄소중립 캠퍼스</span><span>지역 나눔</span><span>안전·보건 방침</span></div>
+  </div>
+</div></div></section>
+
+<!-- 7. 새봄의 시선 (교수 칼럼) -->
+<section class="sec column" data-rail><div class="inner">
+  <div class="sec-hd"><div><span class="eyebrow">Saebom Insight</span><h2>새봄의 시선</h2></div><div style="display:flex;gap:20px;align-items:center">{ctrl()}<a class="more" href="#">View More →</a></div></div>
+  <div class="rail">{cols}</div>
+</div></section>
+
+<!-- 8. 새봄소식 (탭 3개) -->
+<section class="sec news"><div class="inner">
+  <div class="sec-hd"><div><span class="eyebrow">Saebom News</span><h2>새봄소식</h2></div><div class="tabs" role="tablist" data-tabs="news">{news_tabs}</div></div>
+  {news}
+</div></section>
+
+<!-- 9·10. 공지사항 + 새봄 캘린더 -->
+<section class="sec board" style="padding-top:0"><div class="inner"><div class="grid">
+  <div>
+    <div class="sec-hd"><h2>공지사항</h2><a class="more" href="#">View More →</a></div>
+    <div class="tabs notice-tabs" role="tablist" data-tabs="notice"><button type="button" class="tab" role="tab" aria-selected="true">전체</button><button type="button" class="tab" role="tab" aria-selected="false">학사</button><button type="button" class="tab" role="tab" aria-selected="false">장학</button><button type="button" class="tab" role="tab" aria-selected="false">채용</button></div>
+    <ul class="n-list" data-panel="notice">{notice}</ul>
+    <ul class="n-list" data-panel="notice" hidden>{notice}</ul>
+    <ul class="n-list" data-panel="notice" hidden>{notice}</ul>
+    <ul class="n-list" data-panel="notice" hidden>{notice}</ul>
+  </div>
+  <div>
+    <div class="sec-hd"><h2>새봄 캘린더</h2><a class="more" href="#">학사일정 →</a></div>
+    <div class="cal" data-cal>
+      <div class="cal-hd"><strong></strong><div class="ctrl"><button type="button" data-cal-prev aria-label="이전 달">{I['prev']}</button><button type="button" data-cal-next aria-label="다음 달">{I['next']}</button></div></div>
+      <table><thead><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead><tbody></tbody></table>
+      <ul class="cal-ev"></ul>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- 11. 주요 서비스 -->
+<section class="services" data-rail><div class="inner">
+  <div class="rail svc">{svc}</div>
+</div></section>
+
+<!-- 12. 숫자로 보는 새봄 -->
+<section class="sec numbers">
+  {ph("NB-00", "숫자 섹션 배경", "dark")}
+  <div class="inner">
+    <div class="sec-hd"><div><span class="eyebrow">Saebom in Numbers</span><h2>숫자로 보는 새봄</h2></div><span class="tmp" style="color:rgba(255,255,255,.6)">○ 표시는 정해지면 채워요</span></div>
+    <div class="num-grid">{nums}</div>
+  </div>
+</section>
+
+<!-- 13. 커뮤니티 -->
+<section class="sec community" data-rail><div class="inner">
+  <div class="sec-hd"><div><span class="eyebrow">Community</span><h2>새봄과 연결되기</h2></div>{ctrl()}</div>
+  <div class="sns-row" style="margin-bottom:30px"><a href="#">YouTube</a><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Blog</a><a href="#">LinkedIn</a></div>
+  <div class="rail">{feed}</div>
+</div></section>
+
+<!-- 14. 홈페이지 의견 게시판 -->
+<section class="opinion"><div class="inner">
+  <a href="#"><div><strong>홈페이지 의견 게시판</strong><span>새봄대학교 홈페이지에 바라는 점을 들려주세요.</span></div><span class="more">의견 남기기 →</span></a>
+</div></section>
+</main>
+
+<!-- 팝업존 -->
+<div class="popup" data-popup hidden role="dialog" aria-label="팝업존">
+  {ph("PU-01", "팝업 이미지")}
+  <div class="popup-ft"><label><input type="checkbox"> 오늘 하루 열지 않기</label><button type="button" data-popup-close>닫기 ✕</button></div>
+</div>
+"""
+page("index.html", "새봄대학교 | SAEBOM UNIVERSITY", ["common", "main"], INDEX, ["main"])
+
+# ---------------- 서브 페이지 틀 ----------------
+SUB = f"""<main id="main">
+<section class="sub-vis">{ph("SV-00", "서브 상단 배경", "dark")}<div class="inner"><p class="sub-cat" data-sub-cat></p><h2 data-sub-title></h2></div></section>
+<div class="loc"><div class="inner"><a href="index.html">홈</a><span data-sub-path></span><button type="button" class="share">공유</button></div></div>
+<div class="inner sub-body">
+  <aside class="lnb"><h3 data-sub-cat></h3><ul data-lnb></ul></aside>
+  <article class="sub-content">
+    <div class="tab3" data-tab3></div>
+    <h3 class="h-title" data-sub-title></h3>
+    <p class="lead">이 페이지는 서브 페이지 틀이에요. 내용이 정해지면 이 자리에 채워요.</p>
+    <h4 class="h-sub">소제목</h4>
+    <p>본문 문단 자리예요. 서브 페이지는 위에서부터 [상단 배경 → 위치 표시 → 왼쪽 메뉴 + 본문] 순서로 모든 메뉴가 같은 틀을 써요.</p>
+    <div class="sub-ph-grid">{ph("SB-01", "본문 사진")}{ph("SB-02", "본문 사진")}</div>
+    <h4 class="h-sub">표 자리</h4>
+    <table class="tbl"><thead><tr><th>구분</th><th>내용</th><th>비고</th></tr></thead><tbody><tr><td>항목</td><td>내용 자리</td><td>-</td></tr><tr><td>항목</td><td>내용 자리</td><td>-</td></tr></tbody></table>
+    <div class="manager"><span>담당부서 : 미정</span><span>연락처 : 000-0000-0000</span><span>최종 수정일 : 2026.12.20</span></div>
+  </article>
+</div>
+</main>
+"""
+page("sub.html", "새봄대학교 | 서브 페이지", ["common", "sub"], SUB, ["sub"])
+
+SITEMAP = """<main id="main">
+<section class="sub-vis"><div class="ph dark" data-slot="SV-00" data-label="서브 상단 배경"></div><div class="inner"><p class="sub-cat">기타안내</p><h2>사이트맵</h2></div></section>
+<div class="loc"><div class="inner"><a href="index.html">홈</a><span> › 기타안내 › 사이트맵</span></div></div>
+<div class="inner"><div class="fullmenu sitemap" data-fullmenu></div></div>
+</main>
+"""
+page("sitemap.html", "새봄대학교 | 사이트맵", ["common", "sub"], SITEMAP)
