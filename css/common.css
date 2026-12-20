@@ -193,3 +193,8 @@ body.open-all,body.open-search,body.open-mob{overflow:hidden}
   .top-btn{right:20px;bottom:20px;width:46px;height:46px}
   .search-layer input{font-size:22px}
 }
+/* 아이콘 */
+.qk-panel a i{display:grid;place-items:center;background:#EAF6F5;color:var(--brand)}
+.qk-panel a i svg{width:18px;height:18px}
+.qk-panel a:hover i{background:var(--brand);color:#fff}
+.sns a svg{width:18px;height:18px}

@@ -256,3 +256,10 @@
   .feed-card{width:44%;min-width:0}
   .opinion a{flex-direction:column;align-items:flex-start;padding:26px}
   }
+/* 소개 비전 줄 */
+.intro .intro-vision{margin-top:22px;font-size:15px;font-weight:700;color:var(--brand)}
+.intro .intro-more{display:inline-flex;align-items:center;height:44px;padding:0 22px;margin-top:22px;border:1px solid var(--brand);border-radius:22px;color:var(--brand);font-size:14px;font-weight:700}
+.intro .intro-more:hover{background:var(--brand);color:#fff}
+/* 커뮤니티 SNS 아이콘 */
+.community .sns-row a{gap:8px}
+.community .sns-row a svg{width:18px;height:18px}

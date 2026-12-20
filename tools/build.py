@@ -78,7 +78,9 @@ HEADER = f"""<div class="skip"><a href="#main">본문 바로가기</a><a href="#
 QK = {"증명서 발급": "4&s=4", "장학금": "4&s=3", "학사일정": "4&s=0&t=0", "학사행정": "4&s=0&t=1", "온라인 도우미": "4&s=5", "브로슈어": "5&s=1",
       "학부 입학안내": "2&s=0&t=0", "대학원 입학안내": "2&s=0&t=1", "캠퍼스 가이드": "0&s=6&t=1", "견학 신청": "0&s=5&t=2", "채용공고": "6&s=2",
       "교내 전화번호": "0&s=6&t=4", "대관 예약": "3&s=3&t=4", "오시는 길": "0&s=6&t=6"}
-def qk(items): return "<ul>" + "".join(f'<li><a href="sub.html?m={QK[t]}"><i></i>{t}</a></li>' for t in items) + "</ul>"
+QI = {'증명서 발급': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>', '장학금': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5c0-1 1-1.8 2.5-1.8s2.5.8 2.5 1.8-1 1.5-2.5 1.8-2.5.8-2.5 1.9 1 1.8 2.5 1.8 2.5-.8 2.5-1.8M12 6.5v11"/></svg>', '학사일정': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h2M14 14h2"/></svg>', '학사행정': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M5 20V10l7-5 7 5v10M9 20v-6h6v6"/></svg>', '온라인 도우미': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 3z"/><path d="M10 9a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.3M12 14.2v.1"/></svg>', '브로슈어': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>', '학부 입학안내': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M21 9v6"/></svg>', '대학원 입학안내': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>', '캠퍼스 가이드': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>', '견학 신청': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.9.2 5 2.5 5 5.8"/></svg>', '채용공고': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></svg>', '교내 전화번호': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>', '대관 예약': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>', '오시는 길': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>'}
+SN = {'유튜브': ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg>', 'YouTube'), '인스타그램': ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6" fill="currentColor"/></svg>', 'Instagram'), '페이스북': ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 21v-8h3l.5-3.5H14V7.7c0-1 .3-1.7 1.8-1.7H18V3h-2.8C12.4 3 10.5 4.6 10.5 7.6v1.9H7.5V13h3v8"/></svg>', 'Facebook'), '블로그': ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>', 'Blog'), '링크드인': ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.1M12 17v-7M12 13c0-1.7 1-3 2.5-3S17 11 17 13v4"/></svg>', 'LinkedIn')}
+def qk(items): return "<ul>" + "".join(f'<li><a href="sub.html?m={QK[t]}"><i>{QI[t]}</i>{t}</a></li>' for t in items) + "</ul>"
 FOOTER = f"""<div class="quick" data-quick>
   <div class="qk-box" role="dialog" aria-label="퀵 서비스">
     <div class="qk-tabs"><button type="button" class="qk-tab" aria-selected="true">새봄인</button><button type="button" class="qk-tab" aria-selected="false">예비 새봄인</button><button type="button" class="qk-tab" aria-selected="false">일반인</button></div>
@@ -103,7 +105,7 @@ FOOTER = f"""<div class="quick" data-quick>
       <span class="tel"><b>대표전화</b>044-000-1000</span> &nbsp; <span class="tel"><b>새봄대학교병원</b>1500-0000</span></address>
       <p class="copy">© SAEBOM UNIVERSITY. 이 사이트는 가상의 대학을 소개하는 창작물이에요. 온마루 그룹 학교법인 운영.</p>
     </div>
-    <div class="sns" aria-label="소셜미디어"><a href="#" aria-label="유튜브">YT</a><a href="#" aria-label="인스타그램">IG</a><a href="#" aria-label="페이스북">FB</a><a href="#" aria-label="블로그">BL</a><a href="#" aria-label="링크드인">IN</a></div>
+    <div class="sns" aria-label="소셜미디어">{"".join(f'<a href="#" aria-label="{k}">{v[0]}</a>' for k,v in SN.items())}</div>
   </div></div>
 </footer>
 <script>window.ICON={json.dumps({k: I[k] for k in ("pause", "play", "vol", "volon")})};</script>
@@ -184,10 +186,10 @@ TL = [("1955", "연기군 교원양성학교 개교"), ("1979", "4년제 새봄�
 tl = "".join(f'<div class="tl-item"><b>{y}</b><p>{t}</p></div>' for y, t in TL)
 
 COLS = [("CL-%02d" % (i + 1), t, w) for i, (t, w) in enumerate([
-  ("아이의 놀이가 곧 공부가 되는 이유", "유아교육과 ○○○ 교수"), ("AI 시대, 질문하는 힘을 기르는 법", "컴퓨터공학과 ○○○ 교수"),
-  ("겨울철 아이 면역, 무엇을 챙길까", "의과대학 ○○○ 교수"), ("작은 도시 세종이 배우는 법", "행정학과 ○○○ 교수"),
-  ("마음의 이름을 불러 주는 연습", "심리학과 ○○○ 교수"), ("돌봄 노동의 가치를 다시 계산하다", "사회복지학과 ○○○ 교수"),
-  ("한 장의 그림책이 바꾸는 하루", "아동학과 ○○○ 교수"), ("간호, 기술과 마음 사이", "간호대학 ○○○ 교수")])]
+  ("아이의 놀이가 곧 공부가 되는 이유", "유아교육과 송하윤 교수"), ("AI 시대, 질문하는 힘을 기르는 법", "컴퓨터공학과 임재훈 교수"),
+  ("겨울철 아이 면역, 무엇을 챙길까", "의과대학 오세린 교수"), ("작은 도시 세종이 배우는 법", "행정학과 최현석 교수"),
+  ("마음의 이름을 불러 주는 연습", "심리학과 배수아 교수"), ("돌봄 노동의 가치를 다시 계산하다", "사회복지학과 강태오 교수"),
+  ("한 장의 그림책이 바꾸는 하루", "아동학과 김나린 교수"), ("간호, 기술과 마음 사이", "간호대학 정은재 교수")])]
 cols = "".join(f'<a class="col-card" href="#">{ph(c, "칼럼 썸네일")}<div><h3>{t}</h3><p>{w}</p></div></a>' for c, t, w in COLS)
 
 NEWS = [("새봄은 지금", [("행사", "2026 새봄 겨울 음악회, 세종 시민과 함께"), ("수상", "새봄 학생팀, 전국 대학생 창업경진대회 대상"), ("소식", "새봄대학교, 온마루 그룹 학교법인 출범"), ("소식", "겨울방학 중 도서관 운영 시간 안내"), ("행사", "2학기 종강 나눔장터 열려")]),
@@ -245,7 +247,8 @@ INDEX = f"""<main id="main">
   <small>WHO WE ARE</small>
   <h2>미래를 여는 새봄다움</h2>
   <p>새봄대학교는 '다시 오는 봄'처럼 누구에게나 새로 시작할 수 있는 배움을 엽니다. 사람을 아끼는 마음으로 가르치고, 지역과 함께 연구하며, 다음 세대의 하루를 더 기분 좋게 만드는 대학이 되겠습니다.</p>
-  <p class="tmp" style="margin-top:14px">※ 임시 문구 — 건학이념·비전이 정해지면 바꿔요</p>
+  <p class="intro-vision">새봄 비전 2035 · 사람의 하루를 돌보는 배움, 다시 오는 봄을 여는 대학</p>
+  <a class="intro-more" href="sub.html?m=0&amp;s=1">새봄비전 자세히 보기</a>
 </div></section>
 
 <!-- 4. History · Research · Giving -->
@@ -319,7 +322,7 @@ INDEX = f"""<main id="main">
 <!-- 13. 커뮤니티 -->
 <section class="sec community" data-rail><div class="inner">
   <div class="sec-hd"><div><span class="eyebrow">Community</span><h2>새봄과 연결되기</h2></div>{ctrl()}</div>
-  <div class="sns-row" style="margin-bottom:30px"><a href="#">YouTube</a><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Blog</a><a href="#">LinkedIn</a></div>
+  <div class="sns-row" style="margin-bottom:30px">{"".join(f'<a href="#">{v[0]}{v[1]}</a>' for v in SN.values())}</div>
   <div class="rail">{feed}</div>
 </div></section>
 
@@ -335,7 +338,7 @@ page("index.html", "새봄대학교 | SAEBOM UNIVERSITY", ["common", "main"], IN
 # ---------------- 서브 페이지 틀 ----------------
 SUB = f"""<main id="main">
 <section class="sub-vis">{ph("SV-00", "서브 상단 배경", "dark")}<div class="inner"><p class="sub-cat" data-sub-cat></p><h2 data-sub-title></h2></div></section>
-<div class="loc"><div class="inner"><a href="index.html">홈</a><span data-sub-path></span><button type="button" class="share">공유</button></div></div>
+<div class="loc"><div class="inner"><a href="index.html" class="home" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></a><span data-sub-path></span><button type="button" class="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg>공유</button></div></div>
 <div class="inner sub-body">
   <aside class="lnb"><h3 data-sub-cat></h3><ul data-lnb></ul></aside>
   <article class="sub-content">
