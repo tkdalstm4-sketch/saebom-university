@@ -48,7 +48,6 @@ HEADER = f"""<div class="skip"><a href="#main">본문 바로가기</a><a href="#
       <ul><li><a href="index.html" aria-current="true">한국어</a></li><li><a href="#">English</a></li><li><a href="#">中文</a></li></ul></div>
     <ul class="hd-links"><li><a href="{HOSPITAL}">새봄대학교병원 ↗</a></li><li><a href="#">총동문회 ↗</a></li><li><a href="#">발전기금 ↗</a></li><li><a href="#">ENG ↗</a></li><li><a href="#" class="login">로그인</a></li></ul>
     <div class="hd-tools">
-      <button type="button" class="ic-btn" data-popup-open aria-label="팝업존 열기">{I['bell']}</button>
       <button type="button" class="ic-btn" data-open-search aria-label="통합검색 열기" aria-expanded="false">{I['search']}</button>
       <button type="button" class="menu-btn" data-open-all aria-expanded="false">{I['menu']}MENU</button>
       <button type="button" class="ic-btn mob-btn" data-open-mob aria-label="메뉴 열기" aria-expanded="false">{I['menu']}</button>
@@ -330,11 +329,6 @@ INDEX = f"""<main id="main">
 </div></section>
 </main>
 
-<!-- 팝업존 -->
-<div class="popup" data-popup hidden role="dialog" aria-label="팝업존">
-  {ph("PU-01", "팝업 이미지")}
-  <div class="popup-ft"><label><input type="checkbox"> 오늘 하루 열지 않기</label><button type="button" data-popup-close>닫기 ✕</button></div>
-</div>
 """
 page("index.html", "새봄대학교 | SAEBOM UNIVERSITY", ["common", "main"], INDEX, ["main"], "home")
 

@@ -1,4 +1,4 @@
-/* 새봄대학교 홈 동작: 히어로 영상 슬라이드, 가로 슬라이드, 탭, 캘린더, 팝업존 */
+/* 새봄대학교 홈 동작: 히어로 영상 슬라이드, 가로 슬라이드, 탭, 캘린더 */
 (function () {
   // 1. 히어로 (연세대식 5장): 이전/다음/정지·재생, 영상이 있는 장에서만 소리 버튼
   //    영상 파일이 들어오면 .ph 안에 <video muted playsinline loop> 를 넣으면 자동으로 재생돼요.
@@ -129,16 +129,4 @@
     draw();
   }
 
-  // 팝업존: "오늘 하루 열지 않기" (브라우저 저장소가 막혀 있으면 그냥 매번 열려요)
-  var pop = document.querySelector("[data-popup]");
-  if (pop) {
-    var KEY = "saebom-univ-popup", today = new Date().toISOString().slice(0, 10), hide = false;
-    try { hide = localStorage.getItem(KEY) === today; } catch (e) {}
-    pop.hidden = hide;
-    pop.querySelector("[data-popup-close]").addEventListener("click", function () {
-      if (pop.querySelector("input").checked) { try { localStorage.setItem(KEY, today); } catch (e) {} }
-      pop.hidden = true;
-    });
-    document.querySelectorAll("[data-popup-open]").forEach(function (b) { b.addEventListener("click", function () { pop.hidden = false; }); });
-  }
 })();
