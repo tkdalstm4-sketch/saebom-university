@@ -1,4 +1,5 @@
-/* 서브 페이지 틀: 주소의 ?m=대메뉴&s=중메뉴&t=소메뉴 번호로 제목·위치·왼쪽 메뉴·탭을 채워요 */
+/* 서브 페이지 틀: 주소의 ?m=대메뉴&s=중메뉴&t=소메뉴 번호로 제목·위치·왼쪽 메뉴·탭을 채우고,
+   본문은 pages/대메뉴-중메뉴-소메뉴.html (소메뉴가 없으면 pages/대메뉴-중메뉴.html) 에서 불러와요. */
 (function () {
   var M = window.MENU, q = new URLSearchParams(location.search);
   var m = Math.min(+q.get("m") || 0, M.length - 1), top = M[m];
@@ -16,4 +17,29 @@
   document.querySelector("[data-tab3]").innerHTML = mid[1].map(function (x, k) {
     return '<a href="' + menuHref(m, s, k) + '"' + (k === t ? ' aria-current="page"' : "") + ">" + x + "</a>";
   }).join("");
+
+  var box = document.querySelector("[data-page]");
+  var key = m + "-" + s + (t != null ? "-" + t : "");
+  fetch("pages/" + key + ".html", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+    .then(function (h) { box.innerHTML = h; box.classList.add("is-on"); wire(box); })
+    .catch(function () { box.innerHTML = '<p class="lead">이 페이지는 내용을 준비하고 있어요. 조금만 기다려 주세요.</p>'; });
+
+  function wire(root) {
+    // 같은 페이지 안 탭(.tabbox)
+    root.querySelectorAll(".tabbox").forEach(function (tb) {
+      var bs = tb.querySelectorAll(".tb-tabs button"), ps = tb.querySelectorAll(".tb-panel");
+      bs.forEach(function (b, i) {
+        b.addEventListener("click", function () {
+          bs.forEach(function (x, k) { x.setAttribute("aria-selected", k === i); });
+          ps.forEach(function (p, k) { p.hidden = k !== i; });
+        });
+      });
+    });
+  }
+  var sh = document.querySelector(".loc .share");
+  if (sh) sh.addEventListener("click", function () {
+    if (navigator.share) navigator.share({ title: document.title, url: location.href }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { sh.textContent = "주소 복사됨"; });
+  });
 })();

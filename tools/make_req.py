@@ -13,6 +13,7 @@ PRE = ("Photorealistic editorial photograph of a modern Korean university campus
 NEG = ("text, letters, signage words, logo, emblem, watermark, real university names, Yonsei, Seoul National University, "
        "crowd faces close-up, distorted hands, extra fingers, cartoon, illustration, 3d render, oversaturated, harsh flash, night club lighting")
 
+PAGE_NAME = {}
 F_VID, F_MAIN, F_STORY, F_NEWS, F_ETC = "1_히어로_영상", "2_메인_큰사진", "3_칼럼_썸네일", "4_새봄소식_썸네일", "5_SNS_팝업_서브"
 # 코드: (폴더, 제목, 비율, 장면, 꼭 넣을 것, 피할 것, 영문 프롬프트, 메모)
 D = {
@@ -75,10 +76,35 @@ for f in sorted(os.listdir(ROOT)):
         for m in pat.finditer(t):
             empty.setdefault(m.group(1), f)
 empty = {c: f for c, f in empty.items() if not c.startswith("HV-")}   # 히어로는 make_hero_req.py
+
+# 서브 페이지 본문(pages/열쇠.html)의 빈 자리 — 요청 내용은 자리의 data-* 에 함께 적혀 있어요
+import html.parser, json as _json
+_menu = _json.loads(re.search(r"window\.MENU = (\[.*?\]);\s*\n", open(os.path.join(ROOT, "js/menu.js"), encoding="utf-8").read(), re.S).group(1))
+F_SUBS = ["6_서브_새봄소개", "7_서브_연구산학", "8_서브_입학교육", "9_서브_대학생활", "10_서브_학사지원", "11_서브_홍보아카이브", "12_서브_기타안내"]
+class _P(html.parser.HTMLParser):
+    def __init__(s): super().__init__(); s.found = []
+    def handle_starttag(s, tag, a):
+        a = dict(a)
+        if tag == "div" and "ph" in (a.get("class") or "").split() and a.get("data-slot"): s.found.append(a)
+PDIR = os.path.join(ROOT, "pages")
+for f in sorted(os.listdir(PDIR)) if os.path.isdir(PDIR) else []:
+    if not f.endswith(".html"): continue
+    key = f[:-5]; n = [int(x) for x in key.split("-")]
+    top, mid = _menu[n[0]][0], _menu[n[0]][1][n[1]]
+    title = mid[1][n[2]] if len(n) > 2 else mid[0]
+    url = "sub.html?m=%d&s=%d" % (n[0], n[1]) + ("&t=%d" % n[2] if len(n) > 2 else "")
+    pp = _P(); pp.feed(open(os.path.join(PDIR, f), encoding="utf-8").read())
+    for a in pp.found:
+        c = a["data-slot"]
+        if c in D or c in empty: continue
+        D[c] = (F_SUBS[n[0]], f"{title} · {a.get('data-label','')}", a.get("data-ratio", "3:2"), a.get("data-scene", ""), a.get("data-must", ""),
+                a.get("data-avoid", "") or "읽히는 글자, 얼굴 정면 클로즈업", PRE + ", " + a.get("data-en", ""), a.get("data-note", ""))
+        empty[c] = url
+        PAGE_NAME[c] = f"{top} › {mid[0]}" + (f" › {title}" if len(n) > 2 else "")
 missing = [c for c in empty if c not in D]
 assert not missing, f"요청 데이터가 없는 자리: {missing}"
 codes = [c for c in D if c in empty]
-groups = collections.OrderedDict((fo, [c for c in codes if D[c][0] == fo]) for fo in (F_VID, F_MAIN, F_STORY, F_NEWS, F_ETC))
+groups = collections.OrderedDict((fo, [c for c in codes if D[c][0] == fo]) for fo in (F_VID, F_MAIN, F_STORY, F_NEWS, F_ETC, *F_SUBS))
 
 def item(c):
     fo, title, ratio, scene, must, avoid, prompt, note = D[c]
@@ -89,7 +115,7 @@ def item(c):
 |---|---|
 | 파일 이름 | `{c}.{'mp4' if vid else 'png'}` {'(mp4 · H.264)' if vid else '(또는 jpg · webp)'} |
 | 비율 · 권장 크기 | {ratio} · {R[ratio]} |
-| 쓰이는 곳 | {empty[c].replace('.html', '')} 페이지 ({URL}{empty[c]}) |
+| 쓰이는 곳 | {PAGE_NAME.get(c, empty[c].replace('.html', '') + ' 페이지')} ({URL}{empty[c]}) |
 
 - **장면**: {scene}
 - **꼭 넣을 것**: {must}
@@ -142,7 +168,7 @@ COMMON = f"""# 공통 설정 (모든 사진·영상에 적용)
 2. 제가 하는 일: 크기 맞추기 · WebP(영상은 용량 줄이기) 변환 → 코드 자리에 연결 → PC·모바일 확인 → 올리기
 3. 받은 것은 다음 누적 zip에서 자동으로 빠져요.
 """
-DESC = {F_VID: "히어로 영상 3편 (무음 루프)", F_MAIN: "포커스 5 · 카드 3 · 큰 배경 3 (발자취·숫자·서브 상단)", F_STORY: "새봄의 시선 교수 칼럼 썸네일 8", F_NEWS: "새봄소식 탭 3개 × 5장", F_ETC: "SNS 피드 6 · 팝업 1 · 서브 본문 견본 2"}
+DESC = {F_VID: "히어로 영상 3편 (무음 루프)", F_MAIN: "포커스 5 · 카드 3 · 큰 배경 3 (발자취·숫자·서브 상단)", F_STORY: "새봄의 시선 교수 칼럼 썸네일 8", F_NEWS: "새봄소식 탭 3개 × 5장", F_ETC: "SNS 피드 6 · 팝업 1", **{f: "서브 페이지 본문 사진 (페이지별)" for f in F_SUBS}}
 nv = len(groups[F_VID]); ni = len(codes) - nv
 readme = f"""# 새봄대학교 사진·영상 요청 (누적 {TODAY})
 
@@ -168,7 +194,7 @@ with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr(f"{NAME}/README.md", readme); z.writestr(f"{NAME}/공통설정.md", COMMON)
     for fo, cs in groups.items():
         if not cs: continue
-        rows = [[c, c + (".mp4" if fo == F_VID else ".png"), D[c][1], D[c][2], R[D[c][2]], empty[c], D[c][7]] for c in cs]
+        rows = [[c, c + (".mp4" if fo == F_VID else ".png"), D[c][1], D[c][2], R[D[c][2]], PAGE_NAME.get(c, empty[c]), D[c][7]] for c in cs]
         rows_all += rows
         z.writestr(f"{NAME}/{fo}/프롬프트.md", f"# {fo}\n\n{len(cs)}개. 공통 설정은 `../공통설정.md` 를 먼저 봐 주세요.\n\n" + "".join(item(c) for c in cs))
         z.writestr(f"{NAME}/{fo}/요청목록.csv", csv_text(rows))

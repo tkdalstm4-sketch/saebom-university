@@ -304,13 +304,7 @@ SUB = f"""<main id="main">
   <article class="sub-content">
     <div class="tab3" data-tab3></div>
     <h3 class="h-title" data-sub-title></h3>
-    <p class="lead">이 페이지는 서브 페이지 틀이에요. 내용이 정해지면 이 자리에 채워요.</p>
-    <h4 class="h-sub">소제목</h4>
-    <p>본문 문단 자리예요. 서브 페이지는 위에서부터 [상단 배경 → 위치 표시 → 왼쪽 메뉴 + 본문] 순서로 모든 메뉴가 같은 틀을 써요.</p>
-    <div class="sub-ph-grid">{ph("SB-01", "본문 사진")}{ph("SB-02", "본문 사진")}</div>
-    <h4 class="h-sub">표 자리</h4>
-    <table class="tbl"><thead><tr><th>구분</th><th>내용</th><th>비고</th></tr></thead><tbody><tr><td>항목</td><td>내용 자리</td><td>-</td></tr><tr><td>항목</td><td>내용 자리</td><td>-</td></tr></tbody></table>
-    <div class="manager"><span>담당부서 : 미정</span><span>연락처 : 000-0000-0000</span><span>최종 수정일 : 2026.12.20</span></div>
+    <div class="page-body" data-page><p class="lead">내용을 불러오고 있어요.</p></div>
   </article>
 </div>
 </main>
