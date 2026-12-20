@@ -138,6 +138,8 @@ HERO = [
 ]
 def hero_slide(i, d):
     c = d["c"]
+    pre = "auto" if i == 0 else "metadata"
+    ap = " autoplay" if i == 0 else ""  # 첫 장만 미리 받고, 나머지는 차례가 오면 받아요
     if os.path.exists(os.path.join(ROOT, "video", c + ".mp4")):
         poster = f' poster="images/{c}-poster.webp"' if os.path.exists(os.path.join(ROOT, "images", c + "-poster.webp")) else ""
         mo = os.path.exists(os.path.join(ROOT, "video", c + "-MO.mp4"))
@@ -146,9 +148,9 @@ def hero_slide(i, d):
             mop = f' data-mo-poster="images/{c}-MO-poster.webp"' if os.path.exists(os.path.join(ROOT, "images", c + "-MO-poster.webp")) else ""
             src = (f'<source src="video/{c}-MO.mp4" type="video/mp4" media="(max-width: 640px)">'
                    f'<source src="video/{c}.mp4" type="video/mp4">')
-            media = f'<div class="ph dark is-video" data-slot="{c}" data-label="히어로 영상"><video{poster}{mop} data-pc="video/{c}.mp4" data-mo="video/{c}-MO.mp4" muted autoplay loop playsinline preload="auto" aria-hidden="true">{src}</video></div>'
+            media = f'<div class="ph dark is-video" data-slot="{c}" data-label="히어로 영상"><video{poster}{mop} data-pc="video/{c}.mp4" data-mo="video/{c}-MO.mp4" muted{ap} loop playsinline preload="{pre}" aria-hidden="true">{src}</video></div>'
         else:
-            media = f'<div class="ph dark is-video" data-slot="{c}" data-label="히어로 영상"><video src="video/{c}.mp4"{poster} muted autoplay loop playsinline preload="auto" aria-hidden="true"></video></div>'
+            media = f'<div class="ph dark is-video" data-slot="{c}" data-label="히어로 영상"><video src="video/{c}.mp4"{poster} muted{ap} loop playsinline preload="{pre}" aria-hidden="true"></video></div>'
     else:
         media = f'<div class="ph dark is-video" data-slot="{c}" data-label="히어로 영상 (제작 전)"></div>'
     lay = d["layout"]; extra = ""
