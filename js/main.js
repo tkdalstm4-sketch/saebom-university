@@ -1,34 +1,38 @@
 /* 새봄대학교 홈 동작: 히어로 영상 슬라이드, 가로 슬라이드, 탭, 캘린더, 팝업존 */
 (function () {
-  // 1. 히어로: 이전/다음/정지·재생, 영상 소리 토글
+  // 1. 히어로 (연세대식 5장): 이전/다음/정지·재생, 영상이 있는 장에서만 소리 버튼
+  //    영상 파일이 들어오면 .ph 안에 <video muted playsinline loop> 를 넣으면 자동으로 재생돼요.
   var hero = document.querySelector(".hero");
   if (hero) {
     var slides = hero.querySelectorAll(".hero-slide"), n = slides.length, cur = 0, timer = null, playing = true;
-    var DUR = 7000, numEl = hero.querySelector(".num b"), playBtn = hero.querySelector("[data-play]");
+    var DUR = 7000, numEl = hero.querySelector(".num b"), playBtn = hero.querySelector("[data-play]"), snd = hero.querySelector("[data-sound]");
     hero.style.setProperty("--dur", DUR / 1000 + "s");
     function show(i) {
+      slides.forEach(function (s, k) { var v = s.querySelector("video"); if (v && k !== i) v.pause(); });
       slides[cur].classList.remove("on");
-      var v = slides[cur].querySelector("video"); if (v) v.pause();
       cur = (i + n) % n;
-      slides[cur].classList.add("on");
-      v = slides[cur].querySelector("video"); if (v) { v.currentTime = 0; if (playing) v.play().catch(function () {}); }
+      var sl = slides[cur]; sl.classList.add("on");
+      var v = sl.querySelector("video");
+      hero.classList.toggle("has-video", sl.dataset.kind === "영상");
+      if (v) { v.currentTime = 0; if (playing) v.play().catch(function () {}); }
       numEl.textContent = String(cur + 1).padStart(2, "0");
       hero.classList.remove("playing"); void hero.offsetWidth; if (playing) hero.classList.add("playing");
-      clearTimeout(timer); if (playing) timer = setTimeout(function () { show(cur + 1); }, DUR);
+      clearTimeout(timer);
+      if (playing) timer = setTimeout(function () { show(cur + 1); }, v && v.duration ? Math.max(DUR, v.duration * 1000) : DUR);
     }
     hero.querySelector("[data-prev]").addEventListener("click", function () { show(cur - 1); });
     hero.querySelector("[data-next]").addEventListener("click", function () { show(cur + 1); });
     playBtn.addEventListener("click", function () {
       playing = !playing;
-      playBtn.setAttribute("aria-label", playing ? "정지" : "재생");
+      playBtn.setAttribute("aria-label", playing ? "슬라이드 정지" : "슬라이드 재생");
       playBtn.innerHTML = playing ? ICON.pause : ICON.play;
       var v = slides[cur].querySelector("video"); if (v) playing ? v.play().catch(function () {}) : v.pause();
       show(cur);
     });
-    var snd = hero.querySelector("[data-sound]");
     snd.addEventListener("click", function () {
       var on = snd.getAttribute("aria-pressed") !== "true";
-      snd.setAttribute("aria-pressed", on); snd.textContent = on ? "SOUND ON" : "SOUND OFF";
+      snd.setAttribute("aria-pressed", on); snd.setAttribute("aria-label", on ? "영상 음성 정지" : "영상 음성 재생");
+      snd.innerHTML = on ? ICON.volon : ICON.vol;
       hero.querySelectorAll("video").forEach(function (v) { v.muted = !on; });
     });
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) playBtn.click();

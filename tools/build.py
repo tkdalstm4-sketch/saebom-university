@@ -13,11 +13,15 @@ I = {
  "next": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>',
  "pause": '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>',
  "play": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>',
+ "bell": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+ "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+ "vol": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 4 6M21 9l-4 6"/></svg>',
+ "volon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a9 9 0 0 1 0 13"/></svg>',
 }
 LOGO = '<img class="logo-img" src="images/brand/saebom-univ_horizontal_ko_color.svg" alt="새봄대학교" width="173" height="45">'
 LOGO_W = '<img class="logo-img" src="images/brand/saebom-univ_horizontal_ko_white.svg" alt="새봄대학교" width="154" height="40">'
 
-def head(title, css):
+def head(title, css, cls=""):
     links = "".join(f'<link rel="stylesheet" href="css/{c}.css">' for c in css)
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -32,26 +36,24 @@ def head(title, css):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
 {links}
 </head>
-<body>
+<body{(' class="' + cls + '"') if cls else ""}>
 """
 
-HEADER = f"""<div class="skip"><a href="#main">본문 바로가기</a><a href="#gnb">메뉴 바로가기</a><a href="#footer">하단 바로가기</a></div>
-<div class="util"><div class="inner">
-  <div class="lang"><a href="index.html" aria-current="true">KOR</a><a href="#">ENG</a><a href="#">中文</a></div>
-  <ul><li><a href="{HOSPITAL}">새봄대학교병원</a></li><li><a href="#">총동문회</a></li><li><a href="#">발전기금</a></li><li><a href="#">ENG</a></li><li><a href="#">로그인</a></li></ul>
-</div></div>
+HEADER = f"""<div class="skip"><a href="#main">본문 바로가기</a><a href="#allmenu">메뉴 바로가기</a><a href="#footer">하단 바로가기</a></div>
+<!-- 헤더: 연세대처럼 대메뉴 줄 없이 로고 · 언어 · 바로가기 · MENU. 홈에서는 히어로 위에 투명하게 얹혀요 -->
 <header class="hd">
-  <div class="inner hd-bar">
-    <h1 class="logo"><a href="index.html" aria-label="새봄대학교 홈">{LOGO}</a></h1>
-    <nav class="gnb-wrap" id="gnb" aria-label="주 메뉴"><ul class="gnb" data-gnb></ul></nav>
+  <div class="hd-bar">
+    <h1 class="logo"><a href="index.html" aria-label="새봄대학교 홈">{LOGO}{LOGO_W}</a></h1>
+    <div class="lang-sel"><button type="button" aria-expanded="false" data-lang>{I['globe']}Language</button>
+      <ul><li><a href="index.html" aria-current="true">한국어</a></li><li><a href="#">English</a></li><li><a href="#">中文</a></li></ul></div>
+    <ul class="hd-links"><li><a href="{HOSPITAL}">새봄대학교병원 ↗</a></li><li><a href="#">총동문회 ↗</a></li><li><a href="#">발전기금 ↗</a></li><li><a href="#">ENG ↗</a></li><li><a href="#" class="login">로그인</a></li></ul>
     <div class="hd-tools">
-      <button type="button" class="ic-btn" data-popup-open aria-label="팝업존 열기">{I['pop']}</button>
+      <button type="button" class="ic-btn" data-popup-open aria-label="팝업존 열기">{I['bell']}</button>
       <button type="button" class="ic-btn" data-open-search aria-label="통합검색 열기" aria-expanded="false">{I['search']}</button>
       <button type="button" class="menu-btn" data-open-all aria-expanded="false">{I['menu']}MENU</button>
       <button type="button" class="ic-btn mob-btn" data-open-mob aria-label="메뉴 열기" aria-expanded="false">{I['menu']}</button>
     </div>
   </div>
-  <div class="mega"><div class="inner"><div class="mega-cols" data-mega></div></div></div>
 </header>
 <div class="search-layer" role="dialog" aria-label="통합검색">
   <button type="button" class="layer-close" data-open-search aria-label="검색 닫기">{I['close']}</button>
@@ -60,7 +62,7 @@ HEADER = f"""<div class="skip"><a href="#main">본문 바로가기</a><a href="#
     <div class="kw"><a href="#">학사일정</a><a href="#">장학금</a><a href="#">증명서 발급</a><a href="#">수강신청</a><a href="#">셔틀버스</a><a href="#">새봄대학교병원</a></div>
   </div>
 </div>
-<div class="allmenu" role="dialog" aria-label="전체 메뉴">
+<div class="allmenu" id="allmenu" role="dialog" aria-label="전체 메뉴">
   <div class="inner allmenu-hd"><a href="index.html">{LOGO}</a><button type="button" class="layer-close" data-open-all aria-label="전체 메뉴 닫기">{I['close']}</button></div>
   <div class="inner"><div class="fullmenu" data-fullmenu></div></div>
 </div>
@@ -102,12 +104,12 @@ FOOTER = f"""<div class="quick" data-quick>
     <div class="sns" aria-label="소셜미디어"><a href="#" aria-label="유튜브">YT</a><a href="#" aria-label="인스타그램">IG</a><a href="#" aria-label="페이스북">FB</a><a href="#" aria-label="블로그">BL</a><a href="#" aria-label="링크드인">IN</a></div>
   </div></div>
 </footer>
-<script>window.ICON={json.dumps({k: I[k] for k in ("pause", "play")})};</script>
+<script>window.ICON={json.dumps({k: I[k] for k in ("pause", "play", "vol", "volon")})};</script>
 <script src="js/menu.js"></script>
 """
 
-def page(name, title, css, body, js=()):
-    out = head(title, css) + HEADER + body + FOOTER + "".join(f'<script src="js/{j}.js"></script>\n' for j in js) + "</body>\n</html>\n"
+def page(name, title, css, body, js=(), cls=""):
+    out = head(title, css, cls) + HEADER + body + FOOTER + "".join(f'<script src="js/{j}.js"></script>\n' for j in js) + "</body>\n</html>\n"
     open(os.path.join(ROOT, name), "w", encoding="utf-8").write(out)
     print("✓", name)
 
@@ -115,10 +117,19 @@ def ph(code, label, cls=""):
     return f'<div class="ph{(" " + cls) if cls else ""}" data-slot="{code}" data-label="{label}"></div>'
 
 # ---------------- 홈 ----------------
-HERO = [("UV-01", "SAEBOM UNIVERSITY", "다시 오는 봄처럼,<br>새로 시작하는 배움", "세종에서 함께 자라는 대학, 새봄대학교 (임시 문구)"),
-        ("UV-02", "CAMPUS LIFE", "하루의 모든 순간이<br>배움이 되는 캠퍼스", "강의실부터 도서관, 잔디밭까지 (임시 문구)"),
-        ("UV-03", "RESEARCH", "아이와 가족의 내일을<br>연구합니다", "새봄대학교병원과 함께하는 연구 (임시 문구)")]
-hero = "".join(f'<div class="hero-slide{" on" if i == 0 else ""}">{ph(c, "히어로 영상", "is-video dark")}<div class="hero-copy"><div class="inner"><small>{s}</small><h2>{h}</h2><p>{p}</p></div></div></div>' for i, (c, s, h, p) in enumerate(HERO))
+# 히어로: 연세대 메인 비주얼처럼 화면 꽉 찬 슬라이드 5장 (영상 2 + 사진 3). 파일은 히어로 요청 zip 참고.
+# (코드, 종류, 작은 제목, 큰 제목, 설명)  ← 글자는 모두 임시
+HERO = [("HV-01", "영상", "새봄대학교 홍보영상", "새봄다움", "다시 오는 봄처럼, 누구나 새로 시작할 수 있는 배움을 엽니다."),
+        ("HV-02", "사진", "온마루 학교법인 출범 선포식", "새로운 봄을<br>함께 시작합니다", "새봄대학교가 온마루 그룹과 함께 새 학교법인 체제로 출범했습니다."),
+        ("HV-03", "사진", "2026 새봄 교육 성과", "숫자로 증명하는<br>새봄의 교육", "성과 문구 자리 — 수치가 정해지면 넣어요."),
+        ("HV-04", "영상", "새봄대학교 정기기부 캠페인", "새봄 메이커가<br>되어 주세요", "작은 정기기부가 만드는 새봄의 큰 변화"),
+        ("HV-05", "사진", "OUR VISION — PARTNERSHIP", "함께 배우고<br>함께 자라는 새봄", "세종에서 함께 자라는 대학, 새봄대학교")]
+def hero_slide(i, c, kind, s, h, p):
+    vid = kind == "영상"
+    media = (f'<div class="ph dark{" is-video" if vid else ""}" data-slot="{c}" data-label="히어로 {kind} (PC·모바일 2벌, 제작 전)"></div>')
+    return (f'<div class="hero-slide{" on" if i == 0 else ""}" data-kind="{kind}" role="group" aria-roledescription="slide" aria-label="{i+1} / {len(HERO)}">{media}'
+            f'<div class="hero-copy"><div class="inner"><small>{s}</small><h2>{h}</h2><p>{p}</p><a class="hero-more" href="#">자세히 보기 →</a></div></div></div>')
+hero = "".join(hero_slide(i, *x) for i, x in enumerate(HERO))
 
 FOCUS = [("FC-01", "NOTICE", "2027학년도 신입생 모집 안내"), ("FC-02", "CAMPUS", "새봄 캠퍼스 정기 견학 신청"), ("FC-03", "GROUP", "온마루 그룹과 함께하는 새봄"),
          ("FC-04", "RESEARCH", "새봄 리서치 매거진 겨울호"), ("FC-05", "EVENT", "2026 새봄 겨울 음악회")]
@@ -169,14 +180,15 @@ def ctrl(): return f'<div class="ctrl"><button type="button" data-dir="-1" aria-
 
 INDEX = f"""<main id="main">
 <!-- 1. 비주얼(히어로) — 영상 배경 슬라이드 -->
-<section class="hero" aria-label="메인 비주얼">
+<section class="hero" aria-label="메인 비주얼" aria-roledescription="carousel">
   {hero}
-  <div class="hero-ctrl"><div class="inner">
-    <span class="num"><b>01</b> / {len(HERO):02d}</span><span class="bar"><i></i></span>
-    <button type="button" data-prev aria-label="이전">{I['prev']}</button>
-    <button type="button" data-play aria-label="정지">{I['pause']}</button>
-    <button type="button" data-next aria-label="다음">{I['next']}</button>
-    <button type="button" class="snd" data-sound aria-pressed="false">SOUND OFF</button>
+  <div class="hero-util"><div class="inner">
+    <span class="num"><b>01</b><i>/</i>{len(HERO):02d}</span>
+    <span class="bar"><i></i></span>
+    <button type="button" data-prev aria-label="이전 슬라이드">{I['prev']}</button>
+    <button type="button" data-play aria-label="슬라이드 정지">{I['pause']}</button>
+    <button type="button" data-next aria-label="다음 슬라이드">{I['next']}</button>
+    <button type="button" data-sound aria-pressed="false" aria-label="영상 음성 재생">{I['vol']}</button>
   </div></div>
 </section>
 
@@ -281,7 +293,7 @@ INDEX = f"""<main id="main">
   <div class="popup-ft"><label><input type="checkbox"> 오늘 하루 열지 않기</label><button type="button" data-popup-close>닫기 ✕</button></div>
 </div>
 """
-page("index.html", "새봄대학교 | SAEBOM UNIVERSITY", ["common", "main"], INDEX, ["main"])
+page("index.html", "새봄대학교 | SAEBOM UNIVERSITY", ["common", "main"], INDEX, ["main"], "home")
 
 # ---------------- 서브 페이지 틀 ----------------
 SUB = f"""<main id="main">

@@ -10,27 +10,37 @@
 .ctrl svg{width:18px;height:18px}
 .tmp{color:var(--faint);font-size:12px;font-weight:600}
 
-/* 1. 비주얼(히어로) 영상 슬라이드 */
-.hero{position:relative;height:calc(100vh - var(--hd) - 38px);min-height:560px;max-height:920px;background:var(--brand-deep);color:#fff;overflow:hidden}
-.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .8s;pointer-events:none}
-.hero-slide.on{opacity:1;pointer-events:auto}
+/* 1. 비주얼(히어로) — 연세대식: 화면 꽉 찬 슬라이드 5장 + 하단 띠(번호 · 이전 · 정지 · 다음 · 소리) */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;background:var(--brand-deep);color:#fff;overflow:hidden}
+.hero-slide{position:absolute;inset:0 0 var(--hu) 0;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
+.hero-slide.on{opacity:1;visibility:visible}
 .hero-slide .ph{position:absolute;inset:0}
-.hero-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 60%)}
-.hero-copy{position:absolute;z-index:2;left:0;right:0;bottom:18%}
-.hero-copy small{display:block;font-size:15px;font-weight:700;letter-spacing:.14em;margin-bottom:18px;color:var(--brand-key)}
-.hero-copy h2{font-size:64px;line-height:1.18;letter-spacing:-.035em;font-weight:800}
-.hero-copy p{margin-top:20px;font-size:19px;opacity:.85}
-.hero-ctrl{position:absolute;z-index:3;left:0;right:0;bottom:48px}
-.hero-ctrl .inner{display:flex;align-items:center;gap:18px}
-.hero-ctrl .num{white-space:nowrap;font:700 15px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em}
-.hero-ctrl .num b{font-size:18px}
-.hero-ctrl .bar{width:160px;height:2px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
-.hero-ctrl .bar i{position:absolute;inset:0;background:var(--brand-key);transform-origin:left;transform:scaleX(0)}
-.hero.playing .hero-ctrl .bar i{animation:bar var(--dur,7s) linear forwards}
+.hero-slide .ph::after{left:32px;top:calc(var(--hd) + 18px);bottom:auto}
+.hero-slide .ph.is-video::before{right:auto;left:32px;top:calc(var(--hd) + 40px)}
+.hero-slide::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 50%,rgba(0,0,0,.45) 100%)}
+.hero-copy{position:absolute;z-index:2;left:0;right:0;bottom:12%}
+.hero-copy small{display:block;font-size:17px;font-weight:600;margin-bottom:14px;opacity:.92}
+.hero-copy h2{font-size:64px;line-height:1.16;letter-spacing:-.035em;font-weight:800}
+.hero-copy p{margin-top:18px;font-size:18px;opacity:.88;max-width:640px}
+.hero-more{display:inline-block;margin-top:26px;padding:12px 22px;border:1px solid rgba(255,255,255,.7);border-radius:26px;font-size:14px;font-weight:700}
+.hero-more:hover{background:#fff;color:var(--ink)}
+.hero{--hu:100px}
+.hero-util{position:absolute;left:0;right:0;bottom:0;height:var(--hu);z-index:3;display:flex;align-items:center;
+  background:rgba(23,60,58,.55);background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:4px 4px;backdrop-filter:blur(6px)}
+.hero-util .inner{width:100%;display:flex;align-items:center;justify-content:flex-end;gap:14px}
+.hero-util .num{font-size:17px;font-weight:600;letter-spacing:.04em;white-space:nowrap;margin-right:6px}
+.hero-util .num i{font-style:normal;margin:0 14px;opacity:.6}
+.hero-util .num b{font-weight:800}
+.hero-util .bar{width:120px;height:2px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.hero-util .bar i{position:absolute;inset:0;background:var(--brand-key);transform-origin:left;transform:scaleX(0)}
+.hero.playing .hero-util .bar i{animation:bar var(--dur,7s) linear forwards}
 @keyframes bar{to{transform:scaleX(1)}}
-.hero-ctrl button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;color:#fff}
-.hero-ctrl button svg{width:16px;height:16px}
-.hero-ctrl .snd{margin-left:auto;width:auto;padding:0 16px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.06em}
+.hero-util button{width:40px;height:40px;display:grid;place-items:center;color:#fff;border-radius:50%}
+.hero-util button:hover{background:rgba(255,255,255,.14)}
+.hero-util button svg{width:18px;height:18px}
+.hero-util [data-sound]{display:none}
+.hero.has-video .hero-util [data-sound]{display:grid}
 
 /* 2. 새봄 포커스 슬라이드 */
 .focus{padding-top:90px}
@@ -172,8 +182,8 @@
 @media (max-width:1100px){
   .sec{padding:80px 0}
   .sec-hd h2,.sustain h2{font-size:30px}
-  .hero{height:72vh;min-height:480px}
-  .hero-copy h2{font-size:42px}
+  .hero{min-height:560px}
+  .hero-copy h2{font-size:44px}
   .hero-copy p{font-size:16px}
   .focus-card{width:72%}
   .intro h2{font-size:36px}
@@ -190,11 +200,17 @@
 @media (max-width:640px){
   .sec-hd{flex-wrap:wrap}
   .sec-hd h2{font-size:26px}
-  .hero{height:78svh}
-  .hero-copy{bottom:22%}
-  .hero-copy h2{font-size:32px}
-  .hero-ctrl{bottom:28px}
-  .hero-ctrl .bar{width:80px}
+  .hero{--hu:64px}
+  .hero-slide .ph::after,.hero-slide .ph.is-video::before{left:20px}
+  .home .quick{bottom:80px}
+  .hero-copy{bottom:9%}
+  .hero-copy small{font-size:14px}
+  .hero-copy h2{font-size:34px}
+  .hero-more{margin-top:18px;padding:9px 16px;font-size:13px}
+  .hero-util .inner{justify-content:space-between;gap:4px}
+  .hero-util .num{font-size:14px}
+  .hero-util .num i{margin:0 8px}
+  .hero-util .bar{flex:1;width:auto;margin:0 8px}
   .focus-card{width:85%}
   .focus-card h3{font-size:19px}
   .intro{padding:90px 0 50px}

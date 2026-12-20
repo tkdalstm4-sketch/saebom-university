@@ -74,6 +74,7 @@ for f in sorted(os.listdir(ROOT)):
         t = open(os.path.join(ROOT, f), encoding="utf-8").read()
         for m in pat.finditer(t):
             empty.setdefault(m.group(1), f)
+empty = {c: f for c, f in empty.items() if not c.startswith("HV-")}   # 히어로는 make_hero_req.py
 missing = [c for c in empty if c not in D]
 assert not missing, f"요청 데이터가 없는 자리: {missing}"
 codes = [c for c in D if c in empty]

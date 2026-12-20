@@ -11,24 +11,22 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
 <link rel="stylesheet" href="css/common.css"><link rel="stylesheet" href="css/main.css">
 </head>
-<body>
-<div class="skip"><a href="#main">본문 바로가기</a><a href="#gnb">메뉴 바로가기</a><a href="#footer">하단 바로가기</a></div>
-<div class="util"><div class="inner">
-  <div class="lang"><a href="index.html" aria-current="true">KOR</a><a href="#">ENG</a><a href="#">中文</a></div>
-  <ul><li><a href="https://saebom-hospital.pages.dev/">새봄대학교병원</a></li><li><a href="#">총동문회</a></li><li><a href="#">발전기금</a></li><li><a href="#">ENG</a></li><li><a href="#">로그인</a></li></ul>
-</div></div>
+<body class="home">
+<div class="skip"><a href="#main">본문 바로가기</a><a href="#allmenu">메뉴 바로가기</a><a href="#footer">하단 바로가기</a></div>
+<!-- 헤더: 연세대처럼 대메뉴 줄 없이 로고 · 언어 · 바로가기 · MENU. 홈에서는 히어로 위에 투명하게 얹혀요 -->
 <header class="hd">
-  <div class="inner hd-bar">
-    <h1 class="logo"><a href="index.html" aria-label="새봄대학교 홈"><img class="logo-img" src="images/brand/saebom-univ_horizontal_ko_color.svg" alt="새봄대학교" width="173" height="45"></a></h1>
-    <nav class="gnb-wrap" id="gnb" aria-label="주 메뉴"><ul class="gnb" data-gnb></ul></nav>
+  <div class="hd-bar">
+    <h1 class="logo"><a href="index.html" aria-label="새봄대학교 홈"><img class="logo-img" src="images/brand/saebom-univ_horizontal_ko_color.svg" alt="새봄대학교" width="173" height="45"><img class="logo-img" src="images/brand/saebom-univ_horizontal_ko_white.svg" alt="새봄대학교" width="154" height="40"></a></h1>
+    <div class="lang-sel"><button type="button" aria-expanded="false" data-lang><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Language</button>
+      <ul><li><a href="index.html" aria-current="true">한국어</a></li><li><a href="#">English</a></li><li><a href="#">中文</a></li></ul></div>
+    <ul class="hd-links"><li><a href="https://saebom-hospital.pages.dev/">새봄대학교병원 ↗</a></li><li><a href="#">총동문회 ↗</a></li><li><a href="#">발전기금 ↗</a></li><li><a href="#">ENG ↗</a></li><li><a href="#" class="login">로그인</a></li></ul>
     <div class="hd-tools">
-      <button type="button" class="ic-btn" data-popup-open aria-label="팝업존 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16"/></svg></button>
+      <button type="button" class="ic-btn" data-popup-open aria-label="팝업존 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
       <button type="button" class="ic-btn" data-open-search aria-label="통합검색 열기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <button type="button" class="menu-btn" data-open-all aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>MENU</button>
       <button type="button" class="ic-btn mob-btn" data-open-mob aria-label="메뉴 열기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
-  <div class="mega"><div class="inner"><div class="mega-cols" data-mega></div></div></div>
 </header>
 <div class="search-layer" role="dialog" aria-label="통합검색">
   <button type="button" class="layer-close" data-open-search aria-label="검색 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -37,7 +35,7 @@
     <div class="kw"><a href="#">학사일정</a><a href="#">장학금</a><a href="#">증명서 발급</a><a href="#">수강신청</a><a href="#">셔틀버스</a><a href="#">새봄대학교병원</a></div>
   </div>
 </div>
-<div class="allmenu" role="dialog" aria-label="전체 메뉴">
+<div class="allmenu" id="allmenu" role="dialog" aria-label="전체 메뉴">
   <div class="inner allmenu-hd"><a href="index.html"><img class="logo-img" src="images/brand/saebom-univ_horizontal_ko_color.svg" alt="새봄대학교" width="173" height="45"></a><button type="button" class="layer-close" data-open-all aria-label="전체 메뉴 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="inner"><div class="fullmenu" data-fullmenu></div></div>
 </div>
@@ -51,14 +49,15 @@
 </div>
 <main id="main">
 <!-- 1. 비주얼(히어로) — 영상 배경 슬라이드 -->
-<section class="hero" aria-label="메인 비주얼">
-  <div class="hero-slide on"><div class="ph is-video dark" data-slot="UV-01" data-label="히어로 영상"></div><div class="hero-copy"><div class="inner"><small>SAEBOM UNIVERSITY</small><h2>다시 오는 봄처럼,<br>새로 시작하는 배움</h2><p>세종에서 함께 자라는 대학, 새봄대학교 (임시 문구)</p></div></div></div><div class="hero-slide"><div class="ph is-video dark" data-slot="UV-02" data-label="히어로 영상"></div><div class="hero-copy"><div class="inner"><small>CAMPUS LIFE</small><h2>하루의 모든 순간이<br>배움이 되는 캠퍼스</h2><p>강의실부터 도서관, 잔디밭까지 (임시 문구)</p></div></div></div><div class="hero-slide"><div class="ph is-video dark" data-slot="UV-03" data-label="히어로 영상"></div><div class="hero-copy"><div class="inner"><small>RESEARCH</small><h2>아이와 가족의 내일을<br>연구합니다</h2><p>새봄대학교병원과 함께하는 연구 (임시 문구)</p></div></div></div>
-  <div class="hero-ctrl"><div class="inner">
-    <span class="num"><b>01</b> / 03</span><span class="bar"><i></i></span>
-    <button type="button" data-prev aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
-    <button type="button" data-play aria-label="정지"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button>
-    <button type="button" data-next aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
-    <button type="button" class="snd" data-sound aria-pressed="false">SOUND OFF</button>
+<section class="hero" aria-label="메인 비주얼" aria-roledescription="carousel">
+  <div class="hero-slide on" data-kind="영상" role="group" aria-roledescription="slide" aria-label="1 / 5"><div class="ph dark is-video" data-slot="HV-01" data-label="히어로 영상 (PC·모바일 2벌, 제작 전)"></div><div class="hero-copy"><div class="inner"><small>새봄대학교 홍보영상</small><h2>새봄다움</h2><p>다시 오는 봄처럼, 누구나 새로 시작할 수 있는 배움을 엽니다.</p><a class="hero-more" href="#">자세히 보기 →</a></div></div></div><div class="hero-slide" data-kind="사진" role="group" aria-roledescription="slide" aria-label="2 / 5"><div class="ph dark" data-slot="HV-02" data-label="히어로 사진 (PC·모바일 2벌, 제작 전)"></div><div class="hero-copy"><div class="inner"><small>온마루 학교법인 출범 선포식</small><h2>새로운 봄을<br>함께 시작합니다</h2><p>새봄대학교가 온마루 그룹과 함께 새 학교법인 체제로 출범했습니다.</p><a class="hero-more" href="#">자세히 보기 →</a></div></div></div><div class="hero-slide" data-kind="사진" role="group" aria-roledescription="slide" aria-label="3 / 5"><div class="ph dark" data-slot="HV-03" data-label="히어로 사진 (PC·모바일 2벌, 제작 전)"></div><div class="hero-copy"><div class="inner"><small>2026 새봄 교육 성과</small><h2>숫자로 증명하는<br>새봄의 교육</h2><p>성과 문구 자리 — 수치가 정해지면 넣어요.</p><a class="hero-more" href="#">자세히 보기 →</a></div></div></div><div class="hero-slide" data-kind="영상" role="group" aria-roledescription="slide" aria-label="4 / 5"><div class="ph dark is-video" data-slot="HV-04" data-label="히어로 영상 (PC·모바일 2벌, 제작 전)"></div><div class="hero-copy"><div class="inner"><small>새봄대학교 정기기부 캠페인</small><h2>새봄 메이커가<br>되어 주세요</h2><p>작은 정기기부가 만드는 새봄의 큰 변화</p><a class="hero-more" href="#">자세히 보기 →</a></div></div></div><div class="hero-slide" data-kind="사진" role="group" aria-roledescription="slide" aria-label="5 / 5"><div class="ph dark" data-slot="HV-05" data-label="히어로 사진 (PC·모바일 2벌, 제작 전)"></div><div class="hero-copy"><div class="inner"><small>OUR VISION — PARTNERSHIP</small><h2>함께 배우고<br>함께 자라는 새봄</h2><p>세종에서 함께 자라는 대학, 새봄대학교</p><a class="hero-more" href="#">자세히 보기 →</a></div></div></div>
+  <div class="hero-util"><div class="inner">
+    <span class="num"><b>01</b><i>/</i>05</span>
+    <span class="bar"><i></i></span>
+    <button type="button" data-prev aria-label="이전 슬라이드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" data-play aria-label="슬라이드 정지"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button>
+    <button type="button" data-next aria-label="다음 슬라이드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button type="button" data-sound aria-pressed="false" aria-label="영상 음성 재생"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 4 6M21 9l-4 6"/></svg></button>
   </div></div>
 </section>
 
@@ -189,7 +188,7 @@
     <div class="sns" aria-label="소셜미디어"><a href="#" aria-label="유튜브">YT</a><a href="#" aria-label="인스타그램">IG</a><a href="#" aria-label="페이스북">FB</a><a href="#" aria-label="블로그">BL</a><a href="#" aria-label="링크드인">IN</a></div>
   </div></div>
 </footer>
-<script>window.ICON={"pause": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><rect x=\"6\" y=\"5\" width=\"4\" height=\"14\"/><rect x=\"14\" y=\"5\" width=\"4\" height=\"14\"/></svg>", "play": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 5v14l12-7z\"/></svg>"};</script>
+<script>window.ICON={"pause": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><rect x=\"6\" y=\"5\" width=\"4\" height=\"14\"/><rect x=\"14\" y=\"5\" width=\"4\" height=\"14\"/></svg>", "play": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 5v14l12-7z\"/></svg>", "vol": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 9v6h4l5 4V5L8 9z\"/><path d=\"m17 9 4 6M21 9l-4 6\"/></svg>", "volon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 9v6h4l5 4V5L8 9z\"/><path d=\"M17 8a5 5 0 0 1 0 8M19.5 5.5a9 9 0 0 1 0 13\"/></svg>"};</script>
 <script src="js/menu.js"></script>
 <script src="js/main.js"></script>
 </body>

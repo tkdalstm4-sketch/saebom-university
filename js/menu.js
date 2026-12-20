@@ -164,6 +164,12 @@ window.MENU = [
       });
     });
   }
+  // 언어 선택
+  document.querySelectorAll(".lang-sel").forEach(function (l) {
+    var b = l.querySelector("button");
+    b.addEventListener("click", function () { var on = l.classList.toggle("on"); b.setAttribute("aria-expanded", on); });
+    document.addEventListener("click", function (e) { if (!l.contains(e.target)) { l.classList.remove("on"); b.setAttribute("aria-expanded", "false"); } });
+  });
   // 관련 사이트 선택
   document.querySelectorAll("[data-family]").forEach(function (f) {
     f.querySelector("button").addEventListener("click", function () { f.classList.toggle("on"); });
