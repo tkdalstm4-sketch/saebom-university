@@ -30,6 +30,7 @@
 .hero-util{position:absolute;left:0;right:0;bottom:70px;z-index:3;pointer-events:none}
 .hero-util .inner{display:flex;align-items:center;justify-content:flex-end;gap:10px}
 .hero-util .inner>*{pointer-events:auto}
+.hero-copy .inner,.hero-util .inner{padding-right:84px} /* 오른쪽 QUICK MENU 버튼과 겹치지 않게 */
 .hero-util .num{font-size:18px;font-weight:500;letter-spacing:.04em;white-space:nowrap;margin-right:14px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .hero-util .num i{font-style:normal;margin:0 10px;opacity:.7}
 .hero-util .num b{font-weight:500}
@@ -205,6 +206,8 @@
   .hero-copy strong{font-size:24px;line-height:1.35}
   .hero-copy p{margin-top:8px;font-size:17px;max-width:none}
   .hero-util{bottom:36px}
+  .hero-copy .inner,.hero-util .inner{padding-right:20px}
+  .hero-util .inner{padding-right:0}
   .hero-util .inner{justify-content:center;gap:6px}
   .hero-util .num{font-size:16px;margin-right:10px}
   .focus-card{width:85%}
