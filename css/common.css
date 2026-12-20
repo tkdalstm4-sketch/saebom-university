@@ -198,3 +198,24 @@ body.open-all,body.open-search,body.open-mob{overflow:hidden}
 .qk-panel a i svg{width:18px;height:18px}
 .qk-panel a:hover i{background:var(--brand);color:#fff}
 .sns a svg{width:18px;height:18px}
+/* 준비 중 안내창 */
+.soon{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
+.open-soon .soon{display:flex}
+.soon-dim{position:absolute;inset:0;background:rgba(23,60,58,.55)}
+.soon-box{position:relative;width:min(420px,100%);background:#fff;border-radius:20px;padding:36px 30px 30px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.soon-box img{margin:0 auto 14px}
+.soon-box h2{font-size:24px;color:var(--brand-deep);margin:0 0 10px}
+.soon-box .soon-name{font-weight:700;color:var(--brand);margin-bottom:10px}
+.soon-box p{font-size:15px;line-height:1.7;color:var(--sub);margin:0}
+.soon-box .soon-sub{font-size:13px;margin-top:10px;color:var(--faint)}
+.soon-ok{margin-top:24px;width:100%;height:50px;border-radius:25px;background:var(--brand);color:#fff;font-weight:700;font-size:16px}
+.soon-ok:hover{background:var(--brand-deep)}
+body.open-soon{overflow:hidden}
+/* 통합검색 결과 */
+.srch-res{max-width:860px;margin:22px auto 0}
+.srch-res ul{display:grid;gap:4px}
+.srch-res a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.06)}
+.srch-res a:hover{background:rgba(255,255,255,.14)}
+.srch-res b{font-size:17px;color:#fff}
+.srch-res span{font-size:13px;color:#aab0b6}
+.srch-res .none{color:#cfd3d8;font-size:15px}

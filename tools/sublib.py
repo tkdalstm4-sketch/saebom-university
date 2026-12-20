@@ -18,10 +18,28 @@ S = {
 def tel(n): return S["TEL"] + str(n)
 
 PAGES = {}
+POSTS = {}      # 게시판 페이지 키 → [(분류, 제목, 부서, 날짜), ...]
+HEADS = {}      # 게시판 페이지 키 → 표 머리
+PHONES = {}     # 게시판 페이지 키 → 담당 전화
+_PENDING = []   # 페이지가 정해지기 전에 만든 게시판 행
+def post_href(key, i):
+    ps = key.split("-")
+    return f"sub.html?m={ps[0]}&amp;s={ps[1]}" + (f"&amp;t={ps[2]}" if len(ps) > 2 else "") + f"&amp;p={i}"
+def list_href(key):
+    ps = key.split("-")
+    return f"sub.html?m={ps[0]}&amp;s={ps[1]}" + (f"&amp;t={ps[2]}" if len(ps) > 2 else "")
 def page(key, *parts, dept=None, phone=None):
     body = "\n".join(x for x in parts if x)
     if dept:
         body += manager(dept, phone)
+    if _PENDING:
+        rows = []; head = None
+        for h_, rs in _PENDING:
+            head = head or h_; rows += rs
+        POSTS[key] = rows; HEADS[key] = head; PHONES[key] = phone
+        for i in range(len(rows), 0, -1):
+            body = body.replace(f"__POST{i}__", post_href(key, i))
+        _PENDING.clear()
     PAGES[key] = body
 
 def esc(s): return _h.escape(str(s), quote=True)
@@ -81,14 +99,16 @@ def board(rows, head=("번호", "분류", "제목", "작성부서", "등록일")
         cat, t, dept, d = r[:4]
         pin = len(r) > 4 and r[4]
         num = '<span class="pin">공지</span>' if pin else str(n - i + 120)
-        trs += f'<tr{" class=\"is-pin\"" if pin else ""}><td class="num">{num}</td><td><span class="badge">{cat}</span></td><td class="t"><a href="#">{t}</a></td><td>{dept}</td><td>{d}</td></tr>'
+        base = sum(len(rs) for _, rs in _PENDING)
+        trs += f'<tr{" class=\"is-pin\"" if pin else ""}><td class="num">{num}</td><td><span class="badge">{cat}</span></td><td class="t"><a href="__POST{base + i + 1}__">{t}</a></td><td>{dept}</td><td>{d}</td></tr>'
+    _PENDING.append((head, [tuple(r[:4]) for r in rows]))
     th = "".join(f"<th>{x}</th>" for x in head)
-    pg = '<div class="pager"><a href="#" aria-label="이전">‹</a><a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#" aria-label="다음">›</a></div>' if pager else ""
+    pg = '<div class="pager"><span class="off" aria-label="이전" aria-disabled="true">‹</span><span class="cur" aria-current="page">1</span><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#" aria-label="다음">›</a></div>' if pager else ""
     return f'<div class="tbl-wrap"><table class="tbl board"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>{pg}'
 
 def search_bar(opts=("전체", "제목", "내용")):
     o = "".join(f"<option>{x}</option>" for x in opts)
-    return f'<form class="s-bar" onsubmit="return false"><select aria-label="검색 범위">{o}</select><input type="search" placeholder="검색어를 입력해 주세요" aria-label="검색어"><button type="submit">검색</button></form>'
+    return f'<form class="s-bar" data-filter><select aria-label="검색 범위">{o}</select><input type="search" placeholder="검색어를 입력해 주세요" aria-label="검색어"><button type="submit">검색</button></form>'
 
 def people(items, cols=4):
     """items: (사진html, 이름, 직함, 소개)"""

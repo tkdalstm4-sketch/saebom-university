@@ -24,3 +24,32 @@ extra = [k for k in sublib.PAGES if k not in keys]
 assert not extra, f"메뉴에 없는 열쇠: {extra}"
 todo = [k for k in keys if k not in sublib.PAGES]
 print(f"✓ 본문 {done} / {len(keys)}쪽", "· 남은 쪽:", " ".join(todo) if todo else "없음")
+
+# 게시글 상세: pages/post/열쇠-번호.html (sub.html 이 주소에 p 번호가 있으면 불러와요)
+from content import posts as PO
+from sublib import esc
+sublib.POSTS["5-2"] = PO.NEWS_ROWS + PO.COL_ROWS
+sublib.HEADS["5-2"] = ("번호", "분류", "제목", "작성", "등록일")
+sublib.PHONES.setdefault("5-2", sublib.tel(1125))
+pdir = os.path.join(out, "post"); os.makedirs(pdir, exist_ok=True)
+for f in os.listdir(pdir):
+    if f.endswith(".html"): os.remove(os.path.join(pdir, f))
+n_post = 0; missing = []
+for key, rows in sublib.POSTS.items():
+    head = sublib.HEADS.get(key) or ("번호", "분류", "제목", "작성부서", "등록일")
+    for i, (cat, title, dept, date) in enumerate(rows, 1):
+        body = PO.BODY.get((key, i))
+        if not body: missing.append(f"{key}#{i}"); continue
+        prev_ = f'<a href="{sublib.post_href(key, i - 1)}"><span>이전글</span>{rows[i - 2][1]}</a>' if i > 1 else '<span class="none"><span>이전글</span>이전 글이 없어요</span>'
+        next_ = f'<a href="{sublib.post_href(key, i + 1)}"><span>다음글</span>{rows[i][1]}</a>' if i < len(rows) else '<span class="none"><span>다음글</span>다음 글이 없어요</span>'
+        tel = sublib.PHONES.get(key)
+        html = (f'<article class="post" data-post-title="{esc(title)}">'
+                f'<div class="post-hd"><span class="badge">{cat}</span><h4>{title}</h4>'
+                f'<dl class="post-meta"><div><dt>{head[3]}</dt><dd>{dept}</dd></div><div><dt>{head[4]}</dt><dd>{date}</dd></div>'
+                + (f'<div><dt>문의</dt><dd>{tel}</dd></div>' if tel else "") + '</dl></div>'
+                f'<div class="post-body">' + "".join(f"<p>{x}</p>" for x in body) + '</div>'
+                f'<nav class="post-nav" aria-label="이전글 다음글">{prev_}{next_}</nav>'
+                f'<div class="post-btns"><a class="btn" href="{sublib.list_href(key)}">목록으로</a></div></article>')
+        open(os.path.join(pdir, f"{key}-{i}.html"), "w", encoding="utf-8").write(html + "\n"); n_post += 1
+assert not missing, f"본문 없는 글: {missing}"
+print(f"✓ 게시글 상세 {n_post}편")

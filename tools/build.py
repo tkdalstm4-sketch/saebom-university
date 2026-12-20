@@ -57,8 +57,9 @@ HEADER = f"""<div class="skip"><a href="#main">본문 바로가기</a><a href="#
 <div class="search-layer" role="dialog" aria-label="통합검색">
   <button type="button" class="layer-close" data-open-search aria-label="검색 닫기">{I['close']}</button>
   <div class="inner">
-    <form role="search" onsubmit="return false"><input type="search" placeholder="검색어를 입력해 주세요" aria-label="통합검색"><button type="submit" class="ic-btn" aria-label="검색">{I['search']}</button></form>
-    <div class="kw"><a href="#">학사일정</a><a href="#">장학금</a><a href="#">증명서 발급</a><a href="#">수강신청</a><a href="#">셔틀버스</a><a href="#">새봄대학교병원</a></div>
+    <form role="search" data-srch><input type="search" placeholder="검색어를 입력해 주세요" aria-label="통합검색"><button type="submit" class="ic-btn" aria-label="검색">{I['search']}</button></form>
+    <div class="srch-res" data-srch-res hidden></div>
+    <div class="kw"><a href="sub.html?m=4&amp;s=0&amp;t=0">학사일정</a><a href="sub.html?m=4&amp;s=3">장학금</a><a href="sub.html?m=4&amp;s=4">증명서 발급</a><a href="sub.html?m=4&amp;s=1&amp;t=1">수강신청</a><a href="sub.html?m=3&amp;s=3&amp;t=1">셔틀버스</a><a href="{HOSPITAL}" target="_blank" rel="noopener">새봄대학교병원</a></div>
   </div>
 </div>
 <div class="allmenu" id="allmenu" role="dialog" aria-label="전체 메뉴">
@@ -105,7 +106,7 @@ FOOTER = f"""<div class="quick" data-quick>
       <span class="tel"><b>대표전화</b>044-000-1000</span> &nbsp; <span class="tel"><b>새봄대학교병원</b>1500-0000</span></address>
       <p class="copy">© SAEBOM UNIVERSITY. 이 사이트는 가상의 대학을 소개하는 창작물이에요. 온마루 그룹 학교법인 운영.</p>
     </div>
-    <div class="sns" aria-label="소셜미디어">{"".join(f'<a href="#" aria-label="{k}">{v[0]}</a>' for k,v in SN.items())}</div>
+    <div class="sns" aria-label="소셜미디어">{"".join(f'<a href="sub.html?m=5&amp;s=5" aria-label="{k}">{v[0]}</a>' for k,v in SN.items())}</div>
   </div></div>
 </footer>
 <script>window.ICON={json.dumps({k: I[k] for k in ("pause", "play", "vol", "volon")})};</script>
@@ -177,10 +178,12 @@ hero = "".join(hero_slide(i, x) for i, x in enumerate(HERO))
 
 FOCUS = [("FC-01", "NOTICE", "2027학년도 신입생 모집 안내"), ("FC-02", "CAMPUS", "새봄 캠퍼스 정기 견학 신청"), ("FC-03", "GROUP", "온마루 그룹과 함께하는 새봄"),
          ("FC-04", "RESEARCH", "새봄 리서치 매거진 겨울호"), ("FC-05", "EVENT", "2026 새봄 겨울 음악회")]
-focus = "".join(f'<a class="focus-card" href="#">{ph(c, "포커스")}<span class="tag">{t}</span><h3>{h}</h3></a>' for c, t, h in FOCUS)
+FOCUS_HREF = ["sub.html?m=2&amp;s=0&amp;t=0", "sub.html?m=0&amp;s=5&amp;t=2", "sub.html?m=0&amp;s=3&amp;t=3", "sub.html?m=1&amp;s=0&amp;t=2", "sub.html?m=5&amp;s=7&amp;t=0&amp;p=3"]
+focus = "".join(f'<a class="focus-card" href="{FOCUS_HREF[i]}">{ph(c, "포커스")}<span class="tag">{t}</span><h3>{h}</h3></a>' for i, (c, t, h) in enumerate(FOCUS))
 
 TRIO = [("CD-01", "History", "새봄이 걸어온 길", "브로슈어 보기"), ("CD-02", "Research", "아이와 가족을 위한 연구", "연구 보기"), ("CD-03", "Giving to", "새봄의 내일에 함께해 주세요", "발전기금 안내")]
-trio = "".join(f'<a class="trio-card" href="#">{ph(c, en, "dark")}<div><span class="en">{en}</span><p>{p}</p><span class="more">{m} →</span></div></a>' for c, en, p, m in TRIO)
+TRIO_HREF = ["sub.html?m=0&amp;s=2&amp;t=0", "sub.html?m=1&amp;s=0&amp;t=0", "#"]
+trio = "".join(f'<a class="trio-card" href="{TRIO_HREF[i]}">{ph(c, en, "dark")}<div><span class="en">{en}</span><p>{p}</p><span class="more">{m} →</span></div></a>' for i, (c, en, p, m) in enumerate(TRIO))
 
 TL = [("1955", "연기군 교원양성학교 개교"), ("1979", "4년제 새봄대학 인가"), ("1988", "종합대학 새봄대학교 승격"), ("1996", "교육대학원 개원"), ("2005", "의과대학 신설"), ("2012", "세종 캠퍼스 이전 · 새봄대학교병원 개원"), ("2025", "개교 70주년 · 새봄 비전 2035"), ("2026", "온마루 그룹 합류 · 온마루 학교법인 출범")]
 tl = "".join(f'<div class="tl-item"><b>{y}</b><p>{t}</p></div>' for y, t in TL)
@@ -190,7 +193,7 @@ COLS = [("CL-%02d" % (i + 1), t, w) for i, (t, w) in enumerate([
   ("겨울철 아이 면역, 무엇을 챙길까", "의과대학 오세린 교수"), ("작은 도시 세종이 배우는 법", "행정학과 최현석 교수"),
   ("마음의 이름을 불러 주는 연습", "심리학과 배수아 교수"), ("돌봄 노동의 가치를 다시 계산하다", "사회복지학과 강태오 교수"),
   ("한 장의 그림책이 바꾸는 하루", "아동학과 김나린 교수"), ("간호, 기술과 마음 사이", "간호대학 정은재 교수")])]
-cols = "".join(f'<a class="col-card" href="#">{ph(c, "칼럼 썸네일")}<div><h3>{t}</h3><p>{w}</p></div></a>' for c, t, w in COLS)
+cols = "".join(f'<a class="col-card" href="sub.html?m=5&amp;s=2&amp;p={16 + i}">{ph(c, "칼럼 썸네일")}<div><h3>{t}</h3><p>{w}</p></div></a>' for i, (c, t, w) in enumerate(COLS))
 
 NEWS = [("새봄은 지금", [("행사", "2026 새봄 겨울 음악회, 세종 시민과 함께"), ("수상", "새봄 학생팀, 전국 대학생 창업경진대회 대상"), ("소식", "새봄대학교, 온마루 그룹 학교법인 출범"), ("소식", "겨울방학 중 도서관 운영 시간 안내"), ("행사", "2학기 종강 나눔장터 열려")]),
         ("연구프론티어", [("연구", "소아 수면과 학습의 관계, 5년 추적 연구 발표"), ("연구", "새봄대학교병원 공동연구팀, 소아 희귀질환 진단법 개발"), ("연구", "유아 언어발달 데이터셋 공개"), ("산학", "세종 지역 기업과 돌봄 로봇 공동 개발"), ("연구", "새봄 리서치 매거진 겨울호 발간")]),
@@ -201,25 +204,27 @@ def news_panel(i, items):
     cards = ""
     for j, (cat, t) in enumerate(items):
         NC += 1
-        cards += f'<a class="news-card" href="#">{ph("NW-%02d" % NC, "소식 썸네일")}<span class="cat">{cat}</span><h3>{t}</h3><time>2026.12.{20 - j * 3:02d}</time></a>'
-    return f'<div class="news-panel" data-panel="news"{" hidden" if i else ""}><div class="news-grid">{cards}</div><div class="foot"><a class="more" href="#">View More →</a></div></div>'
+        cards += f'<a class="news-card" href="sub.html?m=5&amp;s=2&amp;p={NC}">{ph("NW-%02d" % NC, "소식 썸네일")}<span class="cat">{cat}</span><h3>{t}</h3><time>2026.12.{20 - j * 3:02d}</time></a>'
+    return f'<div class="news-panel" data-panel="news"{" hidden" if i else ""}><div class="news-grid">{cards}</div><div class="foot"><a class="more" href="sub.html?m=5&amp;s=2">View More →</a></div></div>'
 news_tabs = "".join(f'<button type="button" class="tab" role="tab" aria-selected="{"true" if i == 0 else "false"}">{n}</button>' for i, (n, _) in enumerate(NEWS))
 news = "".join(news_panel(i, it) for i, (_, it) in enumerate(NEWS))
 
 NOTICE = [("학사", "2027학년도 1학기 휴학·복학 신청 안내", "2026.12.18"), ("장학", "2027학년도 1학기 교내 장학금 신청 안내", "2026.12.16"),
           ("일반", "겨울방학 중 셔틀버스 운행 시간 변경", "2026.12.15"), ("채용", "2027년 상반기 직원(일반직) 채용 공고", "2026.12.12"),
           ("학사", "2학기 성적 이의신청 기간 안내", "2026.12.10"), ("일반", "캠퍼스 정기 견학 1월 일정 안내", "2026.12.08")]
-notice = "".join(f'<li><a href="#"><span class="badge">{b}</span><span class="t">{t}</span><time>{d}</time></a></li>' for b, t, d in NOTICE)
+def notice_list(cat=None): return "".join(f'<li><a href="sub.html?m=3&amp;s=0&amp;p={i + 1}"><span class="badge">{b}</span><span class="t">{t}</span><time>{d}</time></a></li>' for i, (b, t, d) in enumerate(NOTICE) if cat in (None, b))
+notice = notice_list()
 
 SVC = ["포털", "도서관", "LMS", "웹메일", "증명서", "학사일정", "셔틀버스", "오늘의 식단", "대관 예약", "교내 전화번호"]
 SI = {'포털': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M3 9h18"/></svg>', '도서관': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>', 'LMS': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M10 8v4l3.5-2zM7 20h10"/></svg>', '웹메일': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>', '증명서': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>', '학사일정': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h2M14 14h2"/></svg>', '셔틀버스': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8.5" cy="14.5" r=".8" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".8" fill="currentColor"/></svg>', '오늘의 식단': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v8a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M7 13v8M17 3c-2 1-3 3.5-3 7h3v11"/></svg>', '대관 예약': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>', '교내 전화번호': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>'}
-svc = "".join(f'<a href="#"><i>{SI[s]}</i>{s}</a>' for s in SVC)
+SVC_HREF = {"포털": "#", "도서관": "sub.html?m=3&amp;s=2&amp;t=1", "LMS": "#", "웹메일": "#", "증명서": "sub.html?m=4&amp;s=4", "학사일정": "sub.html?m=4&amp;s=0&amp;t=0", "셔틀버스": "sub.html?m=3&amp;s=3&amp;t=1", "오늘의 식단": "sub.html?m=3&amp;s=3&amp;t=2", "대관 예약": "sub.html?m=3&amp;s=3&amp;t=4", "교내 전화번호": "sub.html?m=0&amp;s=6&amp;t=4"}
+svc = "".join(f'<a href="{SVC_HREF[s]}"><i>{SI[s]}</i>{s}</a>' for s in SVC)
 
 NUMS = [("단과대학", "7", "개"), ("학과·전공", "30", "개"), ("재학생", "약 9,000", "명"), ("전임교원", "438", "명"), ("새봄대학교병원 병상", "약 300", "병상"), ("국제 협력 대학", "46", "곳"), ("연구소", "18", "곳"), ("개교", "1955", "년")]
 nums = "".join(f'<div><small>{a}</small><b>{b}<em>{c}</em></b></div>' for a, b, c in NUMS)
 
 FEED = ["첫눈 내린 본관 앞", "도서관 열람실의 밤", "겨울 음악회 리허설", "새봄 잔디광장", "학생식당 오늘의 메뉴", "졸업 사진 촬영 날"]
-feed = "".join(f'<a class="feed-card" href="#">{ph("SN-%02d" % (i + 1), "SNS")}<p>{t}</p></a>' for i, t in enumerate(FEED))
+feed = "".join(f'<a class="feed-card" href="sub.html?m=5&amp;s=5">{ph("SN-%02d" % (i + 1), "SNS")}<p>{t}</p></a>' for i, t in enumerate(FEED))
 
 def ctrl(): return f'<div class="ctrl"><button type="button" data-dir="-1" aria-label="이전">{I["prev"]}</button><button type="button" data-dir="1" aria-label="다음">{I["next"]}</button></div>'
 
@@ -259,7 +264,7 @@ INDEX = f"""<main id="main">
 <section class="history" data-rail>
   {ph("HS-00", "발자취 배경", "dark")}
   <div class="inner">
-    <div class="sec-hd"><div><span class="eyebrow">Our History</span><h2>새봄의 발자취</h2></div><div style="display:flex;gap:20px;align-items:center">{ctrl()}<a class="more" href="#">새봄의 발자취 →</a></div></div>
+    <div class="sec-hd"><div><span class="eyebrow">Our History</span><h2>새봄의 발자취</h2></div><div style="display:flex;gap:20px;align-items:center">{ctrl()}<a class="more" href="sub.html?m=0&amp;s=2&amp;t=1">새봄의 발자취 →</a></div></div>
     <div class="rail tl">{tl}</div>
   </div>
 </section>
@@ -276,7 +281,7 @@ INDEX = f"""<main id="main">
 
 <!-- 7. 새봄의 시선 (교수 칼럼) -->
 <section class="sec column" data-rail><div class="inner">
-  <div class="sec-hd"><div><span class="eyebrow">Saebom Insight</span><h2>새봄의 시선</h2></div><div style="display:flex;gap:20px;align-items:center">{ctrl()}<a class="more" href="#">View More →</a></div></div>
+  <div class="sec-hd"><div><span class="eyebrow">Saebom Insight</span><h2>새봄의 시선</h2></div><div style="display:flex;gap:20px;align-items:center">{ctrl()}<a class="more" href="sub.html?m=5&amp;s=2">View More →</a></div></div>
   <div class="rail">{cols}</div>
 </div></section>
 
@@ -289,15 +294,15 @@ INDEX = f"""<main id="main">
 <!-- 9·10. 공지사항 + 새봄 캘린더 -->
 <section class="sec board" style="padding-top:0"><div class="inner"><div class="grid">
   <div>
-    <div class="sec-hd"><h2>공지사항</h2><a class="more" href="#">View More →</a></div>
+    <div class="sec-hd"><h2>공지사항</h2><a class="more" href="sub.html?m=3&amp;s=0">View More →</a></div>
     <div class="tabs notice-tabs" role="tablist" data-tabs="notice"><button type="button" class="tab" role="tab" aria-selected="true">전체</button><button type="button" class="tab" role="tab" aria-selected="false">학사</button><button type="button" class="tab" role="tab" aria-selected="false">장학</button><button type="button" class="tab" role="tab" aria-selected="false">채용</button></div>
     <ul class="n-list" data-panel="notice">{notice}</ul>
-    <ul class="n-list" data-panel="notice" hidden>{notice}</ul>
-    <ul class="n-list" data-panel="notice" hidden>{notice}</ul>
-    <ul class="n-list" data-panel="notice" hidden>{notice}</ul>
+    <ul class="n-list" data-panel="notice" hidden>{notice_list("학사")}</ul>
+    <ul class="n-list" data-panel="notice" hidden>{notice_list("장학")}</ul>
+    <ul class="n-list" data-panel="notice" hidden>{notice_list("채용")}</ul>
   </div>
   <div>
-    <div class="sec-hd"><h2>새봄 캘린더</h2><a class="more" href="#">학사일정 →</a></div>
+    <div class="sec-hd"><h2>새봄 캘린더</h2><a class="more" href="sub.html?m=4&amp;s=0&amp;t=0">학사일정 →</a></div>
     <div class="cal" data-cal>
       <div class="cal-hd"><strong></strong><div class="ctrl"><button type="button" data-cal-prev aria-label="이전 달">{I['prev']}</button><button type="button" data-cal-next aria-label="다음 달">{I['next']}</button></div></div>
       <table><thead><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead><tbody></tbody></table>
@@ -323,7 +328,7 @@ INDEX = f"""<main id="main">
 <!-- 13. 커뮤니티 -->
 <section class="sec community" data-rail><div class="inner">
   <div class="sec-hd"><div><span class="eyebrow">Community</span><h2>새봄과 연결되기</h2></div>{ctrl()}</div>
-  <div class="sns-row" style="margin-bottom:30px">{"".join(f'<a href="#">{v[0]}{v[1]}</a>' for v in SN.values())}</div>
+  <div class="sns-row" style="margin-bottom:30px">{"".join(f'<a href="sub.html?m=5&amp;s=5">{v[0]}{v[1]}</a>' for v in SN.values())}</div>
   <div class="rail">{feed}</div>
 </div></section>
 

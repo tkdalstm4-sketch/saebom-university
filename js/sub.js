@@ -20,12 +20,37 @@
 
   var box = document.querySelector("[data-page]");
   var key = m + "-" + s + (t != null ? "-" + t : "");
-  fetch("pages/" + key + ".html", { cache: "no-cache" })
+  var post = q.get("p"), url = post && /^\d+$/.test(post) ? "pages/post/" + key + "-" + post + ".html" : "pages/" + key + ".html";
+  fetch(url, { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw 0; return r.text(); })
-    .then(function (h) { box.innerHTML = h; box.classList.add("is-on"); wire(box); })
+    .then(function (h) {
+      box.innerHTML = h; box.classList.add("is-on"); wire(box);
+      var pt = box.querySelector("[data-post-title]");
+      if (pt) document.title = pt.getAttribute("data-post-title") + " | " + title + " | 새봄대학교";
+    })
     .catch(function () { box.innerHTML = '<p class="lead">이 페이지는 내용을 준비하고 있어요. 조금만 기다려 주세요.</p>'; });
 
   function wire(root) {
+    // 게시판·표 검색 (.s-bar) : 같은 본문 안의 표에서 찾는 말이 든 줄만 보여 줘요
+    root.querySelectorAll("form[data-filter]").forEach(function (f) {
+      var sel = f.querySelector("select"), inp = f.querySelector("input");
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var word = inp.value.trim().toLowerCase(), scope = sel ? sel.value : "전체", first = sel ? sel.options[0].value : "전체";
+        root.querySelectorAll("table.tbl").forEach(function (tb) {
+          var heads = [].map.call(tb.querySelectorAll("thead th"), function (th) { return th.textContent.trim(); });
+          var col = scope !== first ? heads.indexOf(scope) : -1, shown = 0, body = tb.tBodies[0];
+          if (!body) return;
+          var old = body.querySelector(".no-res"); if (old) old.remove();
+          [].forEach.call(body.rows, function (tr) {
+            var cells = tr.cells, txt = (col >= 0 && cells[col] ? cells[col].textContent : tr.textContent).toLowerCase();
+            var ok = (!word || txt.indexOf(word) > -1) && (scope === first || col >= 0 || tr.textContent.indexOf(scope) > -1);
+            tr.hidden = !ok; if (ok) shown++;
+          });
+          if (!shown) body.insertAdjacentHTML("beforeend", '<tr class="no-res"><td colspan="' + heads.length + '">찾는 내용이 없어요. 다른 말로 다시 찾아 주세요.</td></tr>');
+        });
+      });
+    });
     // 같은 페이지 안 탭(.tabbox)
     root.querySelectorAll(".tabbox").forEach(function (tb) {
       var bs = tb.querySelectorAll(".tb-tabs button"), ps = tb.querySelectorAll(".tb-panel");

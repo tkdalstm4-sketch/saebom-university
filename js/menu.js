@@ -147,6 +147,65 @@ window.MENU = [
     if (e.key === "Escape") document.body.classList.remove("open-all", "open-search", "open-mob");
   });
 
+
+  // 준비 중 안내창: 아직 갈 곳이 없는 링크(href="#")와 [data-soon]을 누르면 띄워요
+  var soon = null;
+  function openSoon(name) {
+    if (!soon) {
+      soon = document.createElement("div");
+      soon.className = "soon"; soon.setAttribute("role", "dialog"); soon.setAttribute("aria-modal", "true"); soon.setAttribute("aria-labelledby", "soon-t");
+      soon.innerHTML = '<div class="soon-dim" data-soon-close></div><div class="soon-box">' +
+        '<img src="images/brand/saebom-univ_symbol_color.svg" alt="" width="44" height="44">' +
+        '<h2 id="soon-t">준비 중이에요</h2><p class="soon-name"></p>' +
+        '<p>이 서비스는 지금 열심히 준비하고 있어요. 더 편리한 모습으로 곧 찾아올게요.</p>' +
+        '<p class="soon-sub">급한 문의는 대표전화 044-000-1000으로 연락해 주세요.</p>' +
+        '<button type="button" class="soon-ok" data-soon-close>확인</button></div>';
+      document.body.appendChild(soon);
+      soon.addEventListener("click", function (e) { if (e.target.closest("[data-soon-close]")) closeSoon(); });
+    }
+    soon.querySelector(".soon-name").textContent = name ? "‘" + name + "’" : "";
+    soon.querySelector(".soon-name").hidden = !name;
+    soon._back = document.activeElement;
+    document.body.classList.add("open-soon");
+    soon.querySelector(".soon-ok").focus();
+  }
+  function closeSoon() {
+    document.body.classList.remove("open-soon");
+    if (soon && soon._back && soon._back.focus) soon._back.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href="#"], [data-soon]');
+    if (!a) return;
+    e.preventDefault();
+    var name = (a.getAttribute("data-soon") || a.getAttribute("aria-label") || a.textContent || "").replace(/[↗→›‹+]/g, "").replace(/\s+/g, " ").trim();
+    if (/^\d+$/.test(name) || name === "다음" || name === "이전") name = "다음 쪽 목록";
+    if (name.length > 30) name = name.slice(0, 30) + "…";
+    openSoon(name);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.body.classList.contains("open-soon")) closeSoon(); });
+
+  // 통합검색: 메뉴 이름에서 찾아 바로 가는 길을 보여 줘요
+  var sf = document.querySelector("form[data-srch]"), sres = document.querySelector("[data-srch-res]");
+  if (sf && sres) {
+    var pool = [];
+    M.forEach(function (m, i) {
+      m[1].forEach(function (s, j) {
+        pool.push({ t: s[0], path: m[0] + " › " + s[0], h: href(i, j) });
+        s[1].forEach(function (x, k) { pool.push({ t: x, path: m[0] + " › " + s[0] + " › " + x, h: href(i, j, k) }); });
+      });
+    });
+    var run = function () {
+      var w = sf.querySelector("input").value.trim().toLowerCase().replace(/\s+/g, "");
+      if (!w) { sres.hidden = true; sres.innerHTML = ""; return; }
+      var hit = pool.filter(function (p) { return p.path.toLowerCase().replace(/\s+/g, "").indexOf(w) > -1; }).slice(0, 8);
+      sres.hidden = false;
+      sres.innerHTML = hit.length ? "<ul>" + hit.map(function (p) { return '<li><a href="' + p.h + '"><b>' + esc(p.t) + "</b><span>" + esc(p.path) + "</span></a></li>"; }).join("") + "</ul>"
+        : '<p class="none">‘' + esc(sf.querySelector("input").value.trim()) + '’에 맞는 메뉴를 찾지 못했어요. 다른 말로 찾아 보거나 아래 추천 검색어를 눌러 보세요.</p>';
+    };
+    sf.addEventListener("submit", function (e) { e.preventDefault(); run(); var a = sres.querySelector("a"); if (a && sres.querySelectorAll("a").length === 1) location.href = a.getAttribute("href"); });
+    sf.querySelector("input").addEventListener("input", run);
+  }
+
   // 맨 위로
   var top = document.querySelector("[data-top]");
   if (top) {

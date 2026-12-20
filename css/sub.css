@@ -223,3 +223,31 @@
 .loc .home svg{width:18px;height:18px}
 .loc .share{display:inline-flex;align-items:center;gap:6px}
 .loc .share svg{width:15px;height:15px}
+/* 쪽번호: 지금 쪽과 막힌 화살표 */
+.pager span{min-width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--sub)}
+.pager .cur{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.pager .off{color:var(--faint);background:#f6f7f8}
+/* 검색 결과 없음 */
+.tbl .no-res td{text-align:center;padding:36px 10px;color:var(--sub)}
+/* 게시글 상세 */
+.post-hd{border-top:2px solid var(--brand);border-bottom:1px solid var(--line);padding:26px 4px 20px}
+.post-hd .badge{margin-bottom:12px}
+.post-hd h4{font-size:24px;line-height:1.45;letter-spacing:-.01em;margin:0 0 16px}
+.post-meta{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:14px;color:var(--sub);margin:0}
+.post-meta div{display:flex;gap:8px}
+.post-meta dt{font-weight:700;color:var(--ink)}
+.post-meta dd{margin:0}
+.post-body{padding:34px 4px 40px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.9}
+.post-body p+p{margin-top:16px}
+.post-nav{border-bottom:1px solid var(--line)}
+.post-nav > *{display:flex;gap:18px;padding:16px 4px;font-size:15px;color:var(--ink)}
+.post-nav > * + *{border-top:1px solid var(--line)}
+.post-nav > * > span{flex:0 0 56px;font-weight:700;color:var(--brand)}
+.post-nav .none{color:var(--faint)}
+.post-nav a:hover{color:var(--brand)}
+.post-btns{text-align:center;margin-top:34px}
+@media (max-width:640px){
+  .post-hd h4{font-size:20px}
+  .post-body{font-size:15px;padding:26px 2px 30px}
+  .post-nav > *{gap:12px;font-size:14px}
+}
